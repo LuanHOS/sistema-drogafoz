@@ -142,6 +142,17 @@
             animation: pulse-subtle 2s infinite ease-in-out;
         }
 
+        /* Efeito de pulso forte (respiro ampliado para o botão principal) */
+        @keyframes pulse-grow {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        .btn-pulse-grow {
+            animation: pulse-grow 2.5s infinite ease-in-out;
+            display: inline-block;
+        }
+
         /* Componentes de Títulos */
         .section-header {
             text-align: center;
@@ -298,6 +309,7 @@
                     </div>
                     <h3 class="font-display font-bold text-lg lg:text-xl text-azul mb-3">1. O Cadastro Inicial</h3>
                     <p class="text-gray-500 text-sm flex-grow">Tudo começa com um formulário rápido para sabermos quem você é. Mas não se preocupe em preencher agora! Entenda os próximos passos ao lado para ver como é simples usar o nosso endereço.</p>
+                    <span class="text-vermelho font-semibold text-sm mt-4 block">Você encontrará o botão de cadastro ao final dessa introdução.</span>
                 </div>
 
                 <div class="bg-white rounded-2xl p-6 lg:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-gray-100 transform hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(0,0,0,0.18)] transition-all duration-300 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="200">
@@ -306,7 +318,7 @@
                     </div>
                     <h3 class="font-display font-bold text-lg lg:text-xl text-azul mb-3">2. Usando o nosso Endereço</h3>
                     <p class="text-gray-500 text-sm flex-grow">Com o seu cadastro pronto, você fará suas compras online normalmente. A única diferença é que, na hora da entrega, você preencherá os dados de endereço da farmácia e o seu código único de cliente (ID).</p>
-                    <a href="#regras-endereco" class="text-vermelho hover:text-vermelho-hover font-semibold text-sm underline mt-4 block">Como preencher o Endereço?</a>
+                    <span class="text-vermelho font-semibold text-sm mt-4 block">Seu ID e o endereço da farmácia serão informados após a conclusão do cadastro.</span>
                 </div>
                 
                 <div class="bg-white rounded-2xl p-6 lg:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-gray-100 transform hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(0,0,0,0.18)] transition-all duration-300 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="300">
@@ -314,7 +326,8 @@
                         <i class="fa-solid fa-magnifying-glass text-4xl text-vermelho group-hover:text-white transition-colors"></i>
                     </div>
                     <h3 class="font-display font-bold text-lg lg:text-xl text-azul mb-3">3. A Chegada da Encomenda</h3>
-                    <p class="text-gray-500 text-sm flex-grow">Você pode confirmar se seus pacotes já chegaram aqui pelo próprio site clicando no botão acimar "Consultar Encomenda".<br><span class="block mt-2 font-medium text-gray-700">Caso sua encomenda exija Palavra-Chave, basta nos avisar previamente.</span></p>
+                    <p class="text-gray-500 text-sm flex-grow">Você pode confirmar se seus pacotes já chegaram aqui pelo próprio site clicando no botão acima "Consultar Encomenda".</p>
+                    <span class="text-vermelho font-semibold text-sm mt-4 block">Caso sua encomenda exija Palavra-Chave, basta nos avisar previamente.</span>
                 </div>
                 
                 <div class="bg-white rounded-2xl p-6 lg:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-gray-100 transform hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(0,0,0,0.18)] transition-all duration-300 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="400">
@@ -322,17 +335,14 @@
                         <i class="fa-solid fa-store text-4xl text-azul group-hover:text-white transition-colors"></i>
                     </div>
                     <h3 class="font-display font-bold text-lg lg:text-xl text-azul mb-3">4. Retirada e Pagamento</h3>
-                    <p class="text-gray-500 text-sm flex-grow">Basta trazer o seu documento na farmácia. O pagamento da taxa (a partir de R$ 10,00 por encomenda) é feito diretamente no balcão no momento da retirada.<br><span class="block mt-2 font-medium text-gray-700">Atendemos de Seg a Sex (8h-18h) e Sáb (8h-12h). Fechado aos domingos.</span></p>
+                    <p class="text-gray-500 text-sm flex-grow">Basta trazer o seu documento na farmácia. O pagamento da taxa (a partir de R$ 10,00 por encomenda) é feito diretamente no balcão no momento da retirada.</p>
+                    <span class="text-vermelho font-semibold text-sm mt-4 block">Atendemos de Seg a Sex (8h-18h) e Sáb (8h-12h). Fechado aos domingos.</span>
                 </div>
             </div>
 
             <div class="max-w-4xl mx-auto flex flex-col items-center" data-aos="fade-up" data-aos-delay="100">
                 
-                <div class="mb-6 w-full flex justify-center">
-                    <a href="#" onclick="abrirModalCadastro(event)" class="btn-pulse-soft w-full sm:w-auto bg-vermelho hover:bg-vermelho-hover text-white py-3.5 px-10 rounded-xl font-bold text-base transition-all shadow-md text-center">Quero me cadastrar</a>
-                </div>
-
-                <details class="group w-full" id="detalhes-como-funciona">
+                <details class="group w-full mb-12" id="detalhes-como-funciona">
                     <summary class="list-none outline-none text-center cursor-pointer mb-2">
                         <div class="inline-flex items-center justify-center gap-2 bg-white text-azul hover:bg-azul hover:text-white border-2 border-azul font-display font-bold py-3.5 px-8 rounded-xl transition-all duration-300 shadow-sm hover:shadow-md w-full sm:w-auto">
                             <span id="summary-text" class="flex items-center gap-2">
@@ -370,7 +380,7 @@
                                     <p>2º - Existe um campo chamado <strong class="text-vermelho">"Complemento"</strong>. Nele, você tem que digitar a palavra <strong class="text-vermelho">#ID</strong> seguida dos <strong class="text-vermelho">4 últimos dígitos do documento que você usou para se cadastrar (CPF, RG ou Documento Estrangeiro)</strong> (Ex: Se o final do documento for 1234, ficará #ID1234). Isso é como se fosse a sua "senha" na etiqueta da encomenda.</p>
                                 </div>
                                 
-                                <a href="#regras-endereco" class="inline-flex items-center justify-center gap-2 bg-white text-vermelho hover:bg-vermelho hover:text-white border border-vermelho font-semibold py-2.5 px-4 rounded-lg transition-all text-sm shadow-sm mt-2 w-full sm:w-auto text-center"><i class="fa-solid fa-arrow-down"></i> Ver regra sobre o Endereço</a>
+                                <span class="text-vermelho font-semibold text-sm mt-2 block">Seu ID e o endereço da farmácia serão informados após a conclusão do cadastro.</span>
                             </div>
                         </div>
 
@@ -416,13 +426,14 @@
                             </div>
                         </div>
 
-                        <div class="mt-10 pt-8 border-t border-gray-100 flex flex-col items-center justify-center text-center">
-                            <p class="text-azul font-bold mb-4 text-lg">Pronto para começar? Faça seu cadastro agora mesmo!</p>
-                            <a href="#" onclick="abrirModalCadastro(event)" class="btn-pulse-soft w-full sm:w-auto bg-vermelho hover:bg-vermelho-hover text-white py-3.5 px-10 rounded-xl font-bold text-base transition-all shadow-md text-center">Quero me cadastrar</a>
-                        </div>
-
                     </div>
                 </details>
+
+                <div class="w-full flex flex-col items-center justify-center text-center mt-4">
+                    <p class="text-azul font-bold mb-5 text-xl">Pronto para começar? Faça seu cadastro agora mesmo!</p>
+                    <a href="#" onclick="abrirModalCadastro(event)" class="btn-pulse-grow w-full sm:w-auto bg-vermelho hover:bg-vermelho-hover text-white py-4 px-12 rounded-2xl font-black text-lg sm:text-xl transition-all shadow-lg hover:shadow-xl text-center">Quero me cadastrar</a>
+                </div>
+
             </div>
         </div>
     </section>

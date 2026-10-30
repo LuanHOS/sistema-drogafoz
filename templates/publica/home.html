@@ -465,12 +465,6 @@
                             <li>O pagamento é efetuado presencialmente na hora da retirada.</li>
                             <li>Encomendas grandes (móveis, pneus) exigem aviso prévio para reserva de espaço.</li>
                         </ul>
-                        
-                        <div class="mt-6 pt-4 border-t border-gray-100">
-                            <a href="#faq-cobranca" onclick="document.getElementById('faq-cobranca').open = true;" class="inline-flex items-center justify-center gap-2 bg-white text-azul hover:bg-azul hover:text-white border border-azul font-semibold py-2.5 px-5 rounded-lg transition-all text-sm shadow-sm w-full sm:w-auto text-center">
-                                <i class="fa-solid fa-plus"></i> Ver Valores Exatos
-                            </a>
-                        </div>
                     </div>
                 </div>
 
@@ -494,6 +488,63 @@
                 </div>
 
             </div>
+
+            <div class="mt-8 lg:mt-12 bg-white p-6 sm:p-8 lg:p-12 rounded-2xl border-t-8 border-azul shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition-all duration-300 relative overflow-hidden" data-aos="fade-up">
+                <div class="absolute -right-10 -top-10 text-blue-50 opacity-50 pointer-events-none">
+                    <i class="fa-solid fa-boxes-stacked text-[180px]"></i>
+                </div>
+                <div class="relative z-10">
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-azul mb-4 flex items-center gap-4">
+                        <span class="bg-red-100 text-vermelho w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-calculator text-2xl"></i></span>
+                        Como funciona a cobrança pelos dias guardados?
+                    </h3>
+                    
+                    <div class="text-gray-600 space-y-5 text-base sm:text-lg leading-relaxed mt-6">
+                        <p>A taxa base de armazenamento é cobrada por encomenda e por <strong class="text-azul">ciclos exatos de 10 dias</strong>. O valor da taxa base é definido de acordo com o tamanho e o peso do pacote:</p>
+                        
+                        <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-5 sm:p-8 my-6">
+                            <ul class="space-y-6">
+                                <li class="flex items-start gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center flex-shrink-0 text-azul mt-0.5">
+                                        <i class="fa-solid fa-cube text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800 text-lg sm:text-xl">Objetos menores que uma caixa de sapato</p>
+                                        <p class="text-green-700 font-bold text-lg sm:text-xl flex items-center gap-2 mt-1"><i class="fa-solid fa-money-bill-wave"></i> R$ 10,00</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center flex-shrink-0 text-azul mt-0.5">
+                                        <i class="fa-solid fa-box text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800 text-lg sm:text-xl">Objetos maiores que uma caixa de sapato</p>
+                                        <p class="text-green-700 font-bold text-lg sm:text-xl flex flex-wrap items-center gap-2 mt-1"><i class="fa-solid fa-money-bill-wave"></i> De R$ 20,00 até R$ 60,00 <span class="text-sm text-gray-500 font-normal ml-1">(dependendo do tamanho e peso)</span></p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center flex-shrink-0 text-azul mt-0.5">
+                                        <i class="fa-solid fa-boxes-stacked text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800 text-lg sm:text-xl">Objetos muito grandes <span class="text-sm text-gray-500 font-normal">(ex: Móveis, Pneus, Espelhos grandes, etc.)</span></p>
+                                        <p class="text-green-700 font-bold text-lg sm:text-xl flex flex-wrap items-center gap-2 mt-1"><i class="fa-solid fa-money-bill-wave"></i> De R$ 70,00 até R$ 100,00 <span class="text-sm text-gray-500 font-normal ml-1">(dependendo do tamanho e peso)</span></p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <p class="mt-6">A contagem dos ciclos de dias funciona da seguinte forma (<strong>Exemplo prático para uma taxa base de R$ 20,00</strong>):</p>
+                        <ul class="lista-check space-y-3 mb-6 mt-3">
+                            <li>Se você retirar a encomenda <strong>entre o dia 1 e o dia 19</strong> (ou seja, antes de completar 20 dias): Você paga apenas <strong class="text-azul">1 taxa base (Total: R$ 20,00)</strong>.</li>
+                            <li>Se você retirar no <strong>dia 20 até o dia 29</strong> (início do segundo ciclo): A taxa é cobrada <strong class="text-azul">2 vezes (Total: R$ 40,00)</strong>.</li>
+                            <li>Se você retirar no <strong>dia 30 até o dia 39</strong> (início do terceiro ciclo): A taxa é cobrada <strong class="text-azul">3 vezes (Total: R$ 60,00)</strong>, e assim sucessivamente.</li>
+                        </ul>
+                        <p class="pt-2 border-t border-gray-100"><strong>Atenção:</strong> Encomendas esquecidas por mais de 120 dias no nosso estoque serão consideradas abandonadas e serão descartadas caso não seja possível entrar em contato com o titular.</p>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
@@ -568,7 +619,7 @@
                             <span class="w-full sm:w-40 font-bold text-white mb-1 sm:mb-0">Complemento:</span>
                             <span class="flex-1 flex flex-col items-start gap-3">
                                 <span class="inline-block text-white font-sans font-bold bg-vermelho px-2 sm:px-3 py-1 rounded shadow-sm text-xs sm:text-sm lg:text-base">O SEU #ID</span> 
-                                <span class="text-[10px] sm:text-xs text-blue-200 font-sans font-medium mt-1 sm:mt-0">(O seu #ID é: "#ID + os 4 últimos dígitos do seu documento cadastrado")</span>                                
+                                <span class="text-[10px] sm:text-xs text-blue-200 font-sans font-medium mt-1 sm:mt-0">(O seu #ID é: "#ID + os 4 últimos dígitos do seu documento cadastrado")</span>                
                                 <button onclick="abrirModalDescobrirId()" type="button" class="bg-white text-vermelho hover:bg-gray-100 font-bold py-2 px-4 rounded-lg shadow-md transition-all text-sm flex items-center gap-2 transform hover:-translate-y-0.5">
                                     <i class="fa-solid fa-magnifying-glass"></i> Consultar meu #ID
                                 </button>

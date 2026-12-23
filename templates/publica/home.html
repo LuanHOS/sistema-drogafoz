@@ -1626,5 +1626,120 @@
         }
 
     </script>
+
+    <!-- ========================================================================= -->
+    <!-- INÍCIO: BLOCO REMOVÍVEL - POP-UP CANAL WHATSAPP                           -->
+    <!-- Para remover esse aviso no futuro, basta apagar daqui até o comentário FIM -->
+    <!-- ========================================================================= -->
+    <div id="popup-canal-wa-overlay" class="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[65] flex justify-center items-center opacity-0 pointer-events-none transition-opacity duration-300 px-4">
+        <div id="popup-canal-wa-box" class="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300 border-t-8 border-[#25D366]">
+            <!-- Botão X (Fechar) -->
+            <button type="button" id="btn-fechar-popup-wa" aria-label="Fechar aviso" class="absolute top-3 right-3 text-gray-400 hover:text-vermelho transition-colors text-xl w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 hover:bg-red-50 z-10 cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="p-6 sm:p-7 pt-8 text-center">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-green-50 border border-green-100 flex items-center justify-center mb-4 shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-4xl text-[#25D366]"></i>
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider font-display text-[#128C7E] bg-green-100/80 px-3 py-1 rounded-full mb-3">
+                    <i class="fa-solid fa-bullhorn"></i> Novidade DrogaFoz
+                </span>
+
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-azul leading-tight mb-3">
+                    Entre no nosso Canal de Avisos e Notícias no WhatsApp!
+                </h3>
+
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
+                    Fique por dentro de avisos importantes, horários de feriados e novidades sobre o serviço de recebimento de encomendas da farmácia.
+                </p>
+
+                <a id="btn-seguir-popup-wa" href="https://whatsapp.com/channel/0029Vb911FKL2AU4PmjWCD32" target="_blank" rel="noopener noreferrer" class="btn-shine btn-pulse-soft w-full bg-[#25D366] hover:bg-[#128C7E] text-white font-display font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2.5 text-base">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Seguir Canal no WhatsApp</span>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+
+                <button type="button" id="btn-nao-mostrar-popup-wa" class="mt-4 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm text-gray-400 hover:text-gray-600 underline underline-offset-2 transition-colors py-1 px-2 cursor-pointer">
+                    <i class="fa-regular fa-eye-slash"></i>
+                    <span>Não mostrar mais</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const STORAGE_KEY = 'drogafoz_ocultar_popup_canal_wa';
+            const overlay = document.getElementById('popup-canal-wa-overlay');
+            const box = document.getElementById('popup-canal-wa-box');
+            const btnFechar = document.getElementById('btn-fechar-popup-wa');
+            const btnSeguir = document.getElementById('btn-seguir-popup-wa');
+            const btnNaoMostrar = document.getElementById('btn-nao-mostrar-popup-wa');
+
+            if (!overlay || !box) return;
+
+            function jaOcultado() {
+                try {
+                    return localStorage.getItem(STORAGE_KEY) === 'true';
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function salvarOcultar() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, 'true');
+                } catch (e) {}
+            }
+
+            function abrirPopupWa() {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    box.classList.remove('scale-95');
+                    box.classList.add('scale-100');
+                }, 10);
+            }
+
+            function fecharPopupWa() {
+                box.classList.remove('scale-100');
+                box.classList.add('scale-95');
+                setTimeout(() => {
+                    overlay.classList.add('opacity-0', 'pointer-events-none');
+                }, 250);
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                if (!jaOcultado()) {
+                    setTimeout(abrirPopupWa, 600);
+                }
+            });
+
+            if (btnFechar) {
+                btnFechar.addEventListener('click', fecharPopupWa);
+            }
+
+            if (btnSeguir) {
+                btnSeguir.addEventListener('click', fecharPopupWa);
+            }
+
+            if (btnNaoMostrar) {
+                btnNaoMostrar.addEventListener('click', function() {
+                    salvarOcultar();
+                    fecharPopupWa();
+                });
+            }
+
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) {
+                    fecharPopupWa();
+                }
+            });
+        })();
+    </script>
+    <!-- ========================================================================= -->
+    <!-- FIM: BLOCO REMOVÍVEL - POP-UP CANAL WHATSAPP                              -->
+    <!-- ========================================================================= -->
 </body>
 </html>

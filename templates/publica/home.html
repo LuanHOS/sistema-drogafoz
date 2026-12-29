@@ -229,13 +229,14 @@
                 <nav class="hidden lg:flex items-center space-x-1 xl:space-x-3" id="menu-lista">
                     <a href="#inicio" class="text-white/90 hover:text-vermelho hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300">Início</a>
                     <a href="#como-funciona" class="text-white/90 hover:text-vermelho hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300">Como Funciona</a>
-                    <a href="#regras-valores" class="text-white/90 hover:text-vermelho hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300">Valores e Regras</a>
+                    <a href="#regras-valores" class="text-white/90 hover:text-vermelho hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300">Regras</a>
+                    <a href="#tabela-precos" class="text-white/90 hover:text-vermelho hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300">Preços</a>
                     <a href="#endereco" class="text-white/90 hover:text-vermelho hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300">Endereço</a>
                     <a href="#horarios" class="text-white/90 hover:text-vermelho hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300">Horários</a>
                     <a href="#quem-somos" class="text-white/90 hover:text-vermelho hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300">Quem Somos</a>
                     <a href="#faq" class="text-white/90 hover:text-vermelho hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300">Dúvidas (FAQ)</a>
                     
-                    <a href="{% url 'consulta_publica' %}" class="btn-shine bg-vermelho hover:bg-vermelho-hover text-white px-5 py-2.5 rounded-lg text-sm font-bold shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2 ml-2">
+                    <a href="{% url 'consulta_publica' %}" class="btn-shine bg-vermelho hover:bg-vermelho-hover text-white px-5 py-2.5 rounded-lg text-sm font-bold shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2 ml-2 whitespace-nowrap">
                         <i class="fa-solid fa-magnifying-glass"></i> Consultar Encomenda <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
                 </nav>
@@ -249,7 +250,8 @@
                 <nav id="menu-mobile" class="absolute top-20 left-0 w-full border-t border-white/10 shadow-2xl max-h-0 opacity-0 overflow-hidden lg:hidden flex flex-col items-center gap-2 text-center z-50">
                     <a href="#inicio" class="text-white hover:text-vermelho text-base font-medium w-full py-3 border-b border-white/5">Início</a>
                     <a href="#como-funciona" class="text-white hover:text-vermelho text-base font-medium w-full py-3 border-b border-white/5">Como Funciona</a>
-                    <a href="#regras-valores" class="text-white hover:text-vermelho text-base font-medium w-full py-3 border-b border-white/5">Valores e Regras</a>
+                    <a href="#regras-valores" class="text-white hover:text-vermelho text-base font-medium w-full py-3 border-b border-white/5">Regras</a>
+                    <a href="#tabela-precos" class="text-white hover:text-vermelho text-base font-medium w-full py-3 border-b border-white/5">Preços</a>
                     <a href="#endereco" class="text-white hover:text-vermelho text-base font-medium w-full py-3 border-b border-white/5">Endereço</a>
                     <a href="#horarios" class="text-white hover:text-vermelho text-base font-medium w-full py-3 border-b border-white/5">Horários</a>
                     <a href="#quem-somos" class="text-white hover:text-vermelho text-base font-medium w-full py-3 border-b border-white/5">Quem Somos</a>
@@ -488,84 +490,101 @@
                 </div>
 
             </div>
+        </div>
+    </section>
 
-            <div class="mt-8 lg:mt-12 bg-white p-6 sm:p-8 lg:p-10 rounded-2xl border-t-8 border-azul shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition-all duration-300 relative overflow-hidden" data-aos="fade-up">
-                <div class="absolute -right-10 -top-10 text-blue-50 opacity-50 pointer-events-none">
-                    <i class="fa-solid fa-boxes-stacked text-[150px]"></i>
-                </div>
-                <div class="relative z-10">
-                    <h3 class="font-display font-bold text-xl sm:text-2xl text-azul mb-4 flex items-center gap-3">
-                        <span class="bg-red-100 text-vermelho w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-calculator text-xl"></i></span>
-                        Como funciona a cobrança pelos dias guardados?
-                    </h3>
-                    
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mt-5 text-gray-600 text-sm sm:text-base leading-relaxed items-start">
-                        <div>
-                            <p class="mb-4">A taxa base de armazenamento é cobrada por encomenda e garante <strong class="text-azul">até 10 dias guardados</strong>. O valor da taxa base é definido de acordo com o tamanho e o peso do pacote:</p>
-                            
-                            <div class="bg-blue-50/50 border border-blue-100 rounded-xl p-4 sm:p-5">
-                                <ul class="space-y-4">
-                                    <li class="flex items-start gap-3">
-                                        <div class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center flex-shrink-0 text-azul mt-0.5">
-                                            <i class="fa-solid fa-cube text-sm"></i>
-                                        </div>
-                                        <div>
-                                            <p class="font-semibold text-gray-800 text-sm sm:text-base">Objetos menores que uma caixa de sapato</p>
-                                            <p class="text-green-700 font-bold text-sm sm:text-base flex items-center gap-1.5 mt-0.5"><i class="fa-solid fa-money-bill-wave"></i> R$ 10,00</p>
-                                        </div>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <div class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center flex-shrink-0 text-azul mt-0.5">
-                                            <i class="fa-solid fa-box text-base"></i>
-                                        </div>
-                                        <div>
-                                            <p class="font-semibold text-gray-800 text-sm sm:text-base">Objetos maiores que uma caixa de sapato</p>
-                                            <p class="text-green-700 font-bold text-sm sm:text-base flex flex-wrap items-center gap-1.5 mt-0.5"><i class="fa-solid fa-money-bill-wave"></i> De R$ 20,00 até R$ 60,00 <span class="text-xs text-gray-500 font-normal">(dependendo do tamanho e peso)</span></p>
-                                        </div>
-                                    </li>
-                                    <li class="flex items-start gap-3">
-                                        <div class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center flex-shrink-0 text-azul mt-0.5">
-                                            <i class="fa-solid fa-boxes-stacked text-base"></i>
-                                        </div>
-                                        <div>
-                                            <p class="font-semibold text-gray-800 text-sm sm:text-base">Objetos muito grandes <span class="text-xs text-gray-500 font-normal">(ex: Móveis, Pneus, Espelhos grandes, etc.)</span></p>
-                                            <p class="text-green-700 font-bold text-sm sm:text-base flex flex-wrap items-center gap-1.5 mt-0.5"><i class="fa-solid fa-money-bill-wave"></i> De R$ 70,00 até R$ 100,00 <span class="text-xs text-gray-500 font-normal">(dependendo do tamanho e peso)</span></p>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
+    <section id="tabela-precos" class="bg-cinza py-14 lg:py-20 scroll-mt-10 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center mb-10" data-aos="fade-up">
+                <span class="mini-title">Preços</span>
+                <h2 class="section-title-text">Quanto custa guardar?</h2>
+                <p class="text-gray-500 text-sm sm:text-base mt-2">
+                    Taxa por encomenda, definida pelo tamanho e peso (paga somente na retirada).
+                </p>
+            </div>
+
+            <!-- 3 CLASSES DE VALORES (CONTAINERS 100% IGUAIS) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-6" data-aos="fade-up" data-aos-delay="100">
+                
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border-t-4 border-azul shadow-md text-center flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 mx-auto rounded-xl bg-blue-50 text-azul flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-cube text-lg"></i>
                         </div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-azul">Pequeno</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm mt-1">Menor que caixa de sapato</p>
+                    </div>
+                    <p class="font-display font-extrabold text-2xl sm:text-3xl text-green-700 mt-4 tracking-tight">R$ 10,00</p>
+                </div>
 
-                        <div class="flex flex-col justify-between h-full space-y-4 lg:border-l lg:border-gray-100 lg:pl-8">
-                            <div class="bg-red-50/80 border border-red-200 border-l-4 border-l-vermelho rounded-xl p-4 sm:p-5 shadow-sm">
-                                <p class="font-display font-bold text-base sm:text-lg text-vermelho flex items-center gap-2 mb-1.5">
-                                    <i class="fa-solid fa-triangle-exclamation"></i>
-                                    Passou de 10 dias? Sua encomenda continua guardada!
-                                </p>
-                                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
-                                    Os 10 dias <strong class="text-gray-900 underline decoration-vermelho">não são o prazo máximo</strong>. Se precisar buscar depois, a partir do <strong class="text-vermelho">11º dia</strong> é cobrado apenas um acréscimo de <strong class="text-azul">+10% do valor da taxa base por dia extra</strong>.
-                                </p>
-                            </div>
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border-t-4 border-azul shadow-md text-center flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 mx-auto rounded-xl bg-blue-50 text-azul flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-box text-lg"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-azul">Médio / Grande</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm mt-1">Maior que caixa de sapato</p>
+                    </div>
+                    <p class="font-display font-extrabold text-2xl sm:text-3xl text-green-700 mt-4 tracking-tight">R$ 20 a R$ 60</p>
+                </div>
 
-                            <div>
-                                <p class="font-semibold text-azul text-sm sm:text-base mb-2.5">Veja como funciona na prática:</p>
-                                <ul class="lista-check space-y-2.5 text-sm sm:text-base">
-                                    <li><strong>Até 10 dias guardados:</strong> Você paga apenas a <strong class="text-azul">taxa base normal</strong> (sem nenhum acréscimo).</li>
-                                    <li><strong>Exemplo 1 (Taxa base de R$ 10,00):</strong> Se retirar com <strong>15 dias</strong> (5 dias de atraso), você paga <strong class="text-azul">Total: R$ 15,00</strong> (R$ 10,00 da taxa base + R$ 1,00 por dia extra).</li>
-                                    <li><strong>Exemplo 2 (Taxa base de R$ 20,00):</strong> Se retirar com <strong>15 dias</strong> (5 dias de atraso), você paga <strong class="text-azul">Total: R$ 30,00</strong> (R$ 20,00 da taxa base + R$ 2,00 por dia extra).</li>
-                                </ul>
-                            </div>
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border-t-4 border-azul shadow-md text-center flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 mx-auto rounded-xl bg-blue-50 text-azul flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-boxes-stacked text-lg"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-azul">Muito Grande</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm mt-1">Móveis, pneus, espelhos...</p>
+                    </div>
+                    <p class="font-display font-extrabold text-2xl sm:text-3xl text-green-700 mt-4 tracking-tight">R$ 70 a R$ 100</p>
+                </div>
+
+            </div>
+
+            <!-- CÁLCULO DOS DIAS (SIMPLES, DIRETO E EM DESTAQUE) -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="150">
+                <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-100">
+                    
+                    <div class="p-5 sm:p-6 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fa-solid fa-calendar-check text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-azul">Até 10 dias guardados</h3>
+                            <p class="text-gray-600 text-sm sm:text-base mt-1">Paga apenas o valor acima, sem nenhum acréscimo.</p>
                         </div>
                     </div>
 
-                    <p class="mt-6 pt-4 border-t border-gray-100 text-gray-600 text-xs sm:text-sm"><strong>Atenção:</strong> Encomendas esquecidas por mais de 120 dias no nosso estoque serão consideradas abandonadas e serão descartadas caso não seja possível entrar em contato com o titular.</p>
+                    <div class="p-5 sm:p-6 bg-red-50/60 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-vermelho text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i class="fa-solid fa-clock text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-vermelho">Passou de 10 dias? Continua guardado!</h3>
+                            <p class="text-gray-700 text-sm sm:text-base mt-1">A partir do <strong>11º dia</strong>, soma <strong class="text-azul">+10% da taxa por dia extra</strong>.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- EXEMPLOS DISCRETOS + LIMITE DE 120 DIAS -->
+                <div class="bg-gray-50 px-5 py-3.5 border-t border-gray-100 text-xs sm:text-sm text-gray-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <p>
+                        <strong class="text-gray-700">Exemplos (15 dias = 5 extras):</strong>
+                        Taxa de R$ 10 → <strong class="text-gray-800">R$ 15</strong> (+R$ 1/dia) &nbsp;•&nbsp;
+                        Taxa de R$ 20 → <strong class="text-gray-800">R$ 30</strong> (+R$ 2/dia)
+                    </p>
+                    <p class="text-gray-400 sm:text-right flex-shrink-0">
+                        Prazo máximo em estoque: 120 dias.
+                    </p>
                 </div>
             </div>
 
         </div>
     </section>
 
-    <section id="endereco" class="bg-cinza py-16 lg:py-24 relative overflow-hidden">
+    <section id="endereco" class="bg-white py-16 lg:py-24 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="section-header" data-aos="fade-up">
                 <span class="mini-title">Onde nos encontrar</span>
@@ -657,7 +676,7 @@
         </div>
     </section>
 
-    <section id="horarios" class="bg-white py-16 lg:py-24">
+    <section id="horarios" class="bg-cinza py-16 lg:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="section-header" data-aos="fade-up">
                 <span class="mini-title">Quando abrimos</span>
@@ -727,7 +746,7 @@
         </div>
     </section>
 
-    <section id="quem-somos" class="bg-cinza py-16 lg:py-28 overflow-hidden">
+    <section id="quem-somos" class="bg-white py-16 lg:py-28 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-20">
                 
@@ -758,7 +777,7 @@
         </div>
     </section>
 
-    <section id="faq" class="bg-white py-16 lg:py-24">
+    <section id="faq" class="bg-cinza py-16 lg:py-24">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="section-header" data-aos="fade-up">
                 <span class="mini-title">Tire suas dúvidas</span>

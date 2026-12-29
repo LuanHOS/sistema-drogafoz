@@ -1,3 +1,4 @@
+from decimal import Decimal, ROUND_HALF_UP
 from django.shortcuts import render
 from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Sum, Count, Avg, F, Q, Min, Max
@@ -310,21 +311,22 @@ def consulta_publica(request):
                     dias_estoque = (agora - item.data_chegada).days
                     if dias_estoque < 0: dias_estoque = 0
                     
-                    # 2. Calcular multiplicador
-                    multiplicador = max(1, dias_estoque // 10)
+                    # 2. Calcular dias de atraso (após 10 dias)
+                    dias_atraso = max(0, dias_estoque - 10)
                     
-                    # 3. Calcular valor atualizado
-                    valor_final = float(item.valor_base) * multiplicador
+                    # 3. Calcular valor atualizado (+10% da taxa base por dia extra)
+                    valor_base_dec = Decimal(str(item.valor_base))
+                    valor_final = float((valor_base_dec + (valor_base_dec * Decimal('0.10') * dias_atraso)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
 
                     # Atributos para o template
                     item.dias_display = dias_estoque
                     item.valor_final_display = valor_final
                     
-                    # Flag para destacar SOMENTE se ultrapassar 10 dias
-                    item.is_atrasado = (dias_estoque > 19) 
+                    # Flag para destacar SOMENTE se ultrapassar 10 dias (a partir do 11º dia)
+                    item.is_atrasado = (dias_estoque > 10) 
                     
                     resultados.append(item)
-                    total_geral += valor_final
+                    total_geral = round(total_geral + valor_final, 2)
             else:
                 # Se o termo digitado for muito curto (menor que 4 caracteres), anula a busca
                 cliente_existe = False

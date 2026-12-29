@@ -1,3 +1,4 @@
+from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
 from django.contrib import admin
 from django.contrib.auth.models import Group, User
 from django.contrib.auth.admin import UserAdmin
@@ -133,7 +134,7 @@ def marcar_entregue(modeladmin, request, queryset):
                 retirada = Retirada.objects.create(
                     retirado_por=retirante,
                     operador=request.user,
-                    valor_total=0,
+                    valor_total=Decimal('0.00'),
                     data_retirada=agora
                 )
                 # Força atualizar a data caso o auto_now_add bugue a transação atômica
@@ -141,7 +142,7 @@ def marcar_entregue(modeladmin, request, queryset):
                 
                 count = 0
                 erros_conversao = 0
-                total_cobrado = 0.0
+                total_cobrado = Decimal('0.00')
                 
                 # TRAVA 2: Bloqueio de Concorrência Real no Banco de Dados
                 encomendas_lock = Encomenda.objects.select_for_update().filter(pk__in=selected, descartado=False)
@@ -172,9 +173,9 @@ def marcar_entregue(modeladmin, request, queryset):
                             valor_limpo = ''.join(partes[:-1]) + '.' + partes[-1]
 
                         if valor_limpo == '':
-                            valor_final = 0.00
+                            valor_final = Decimal('0.00')
                         else:
-                            valor_final = float(valor_limpo)
+                            valor_final = Decimal(valor_limpo).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
 
                         encomenda.valor_cobrado = valor_final
                         encomenda.status = 'ENTREGUE'
@@ -196,7 +197,7 @@ def marcar_entregue(modeladmin, request, queryset):
                         )
                         count += 1
                     
-                    except ValueError as e:
+                    except (ValueError, InvalidOperation) as e:
                         erros_conversao += 1
                         raise ValueError(f"Erro de conversão financeira no pacote #{encomenda.id}: {str(e)}")
                     except Exception as e:
@@ -233,14 +234,14 @@ def marcar_entregue(modeladmin, request, queryset):
         
         dias_estoque = (agora - enc.data_chegada).days
         if dias_estoque < 0: dias_estoque = 0
-        multiplicador = max(1, dias_estoque // 10)
+        dias_atraso = max(0, dias_estoque - 10)
 
-        valor_base_float = float(enc.valor_base)
-        valor_sugerido = valor_base_float * multiplicador
+        valor_base_dec = Decimal(str(enc.valor_base))
+        valor_sugerido = float((valor_base_dec + (valor_base_dec * Decimal('0.10') * dias_atraso)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
 
         enc.dias_estoque = dias_estoque
-        enc.multiplicador = multiplicador
-        enc.alerta_prazo = multiplicador > 1
+        enc.dias_atraso = dias_atraso
+        enc.alerta_prazo = dias_estoque > 10
 
         # Lógica de persistência em caso de rollback: Recupera os dados POSTados
         if 'post' in request.POST and f'valor_{enc.id}' in request.POST:
@@ -254,7 +255,7 @@ def marcar_entregue(modeladmin, request, queryset):
             enc.valor_sugerido = valor_sugerido
 
         resumo_agrupado[c_id]['itens'].append(enc)
-        resumo_agrupado[c_id]['total_sugerido'] += enc.valor_sugerido
+        resumo_agrupado[c_id]['total_sugerido'] = round(resumo_agrupado[c_id]['total_sugerido'] + enc.valor_sugerido, 2)
 
     # --- LÓGICA DE VERIFICAÇÃO DE ENCOMENDAS ESQUECIDAS E EXTRAS ---
     clientes_ids = list(resumo_agrupado.keys())
@@ -526,24 +527,29 @@ class RetiradaAdmin(admin.ModelAdmin):
             if dias_estoque < 0: dias_estoque = 0
             enc.dias_estoque_calculado = dias_estoque
             
-            # Cálculo do valor Sugerido/Esperado (Multiplicador de ciclos de 10 dias * Valor Base)
-            multiplicador = max(1, dias_estoque // 10)
-            enc.valor_sugerido = float(enc.valor_base) * multiplicador
+            # Usa o valor calculado salvo no banco no momento da entrega (preserva retiradas antigas sem gerar descontos falsos)
+            # Caso esteja vazio, aplica o cálculo da nova regra (Taxa Base + 10% por dia após o 10º dia)
+            if enc.valor_calculado is not None:
+                enc.valor_sugerido = float(enc.valor_calculado)
+            else:
+                dias_atraso = max(0, dias_estoque - 10)
+                valor_base_dec = Decimal(str(enc.valor_base))
+                enc.valor_sugerido = float((valor_base_dec + (valor_base_dec * Decimal('0.10') * dias_atraso)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
             
             resumo_agrupado[c_id]['itens'].append(enc)
-            resumo_agrupado[c_id]['sugerido'] += enc.valor_sugerido
+            resumo_agrupado[c_id]['sugerido'] = round(resumo_agrupado[c_id]['sugerido'] + enc.valor_sugerido, 2)
             
             if enc.valor_cobrado:
-                resumo_agrupado[c_id]['subtotal'] += float(enc.valor_cobrado)
+                resumo_agrupado[c_id]['subtotal'] = round(resumo_agrupado[c_id]['subtotal'] + float(enc.valor_cobrado), 2)
                 
         # Calcula o desconto final por cliente e os totais globais
         for grupo in resumo_agrupado.values():
-            grupo['desconto'] = grupo['sugerido'] - grupo['subtotal']
+            grupo['desconto'] = round(grupo['sugerido'] - grupo['subtotal'], 2)
             # Evitar mostrar desconto negativo caso tenha sido cobrado a mais por algum motivo
             if grupo['desconto'] < 0: 
                 grupo['desconto'] = 0.0
-            desconto_geral += grupo['desconto']
-            sugerido_geral += grupo['sugerido']
+            desconto_geral = round(desconto_geral + grupo['desconto'], 2)
+            sugerido_geral = round(sugerido_geral + grupo['sugerido'], 2)
                 
         extra_context = extra_context or {}
         extra_context['retirada'] = retirada

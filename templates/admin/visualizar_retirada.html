@@ -342,14 +342,14 @@
                         <td colspan="5" style="font-weight: bold; border-top: 1px solid #000; padding: 5px 5px;">
                             CLIENTE: {{ grupo.cliente.nome }}
                             {% if grupo.cliente.cpf or grupo.cliente.rg %}
-                                - {{ grupo.cliente.cpf|default:grupo.cliente.rg }}
+- {{ grupo.cliente.cpf|default:grupo.cliente.rg }}
                             {% endif %}
                         </td>
                     </tr>
                     {% for item in grupo.itens %}
                     <tr>
                         <td style="padding-left: 15px;">
-                            • #{{ item.id }} - {{ item.descricao }}
+- #{{ item.id }} - {{ item.descricao }}
                             {% if item.remetente and item.remetente != '-' %}
                                 <br><small style="color: #666; margin-left: 10px;">Remetente: {{ item.remetente }}</small>
                             {% endif %}
@@ -405,7 +405,7 @@
             </tfoot>
         </table>
 
-        <p class="receipt-note">Observação: A taxa é cobrada a cada 10 dias de armazenamento.</p>
+        <p class="receipt-note">Observação: A taxa base garante até 10 dias de armazenamento. A partir do 11º dia, é cobrado acréscimo de 10% do valor base por dia extra.</p>
 
         <div class="receipt-footer">
             <p>Obrigado pela preferência!</p>

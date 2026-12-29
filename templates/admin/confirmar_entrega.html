@@ -244,7 +244,7 @@
                                             </span>
                                             
                                             {% if item.alerta_prazo %}
-                                                <span class="aviso-taxa">Taxa aplicada (x{{ item.multiplicador }})</span>
+                                                <span class="aviso-taxa">{{ item.dias_atraso }} {% if item.dias_atraso == 1 %}dia{% else %}dias{% endif %} de atraso</span>
                                             {% endif %}
                                         </div>
                                     </div>
@@ -440,7 +440,7 @@
             </tfoot>
         </table>
 
-        <p class="receipt-note">Observação: Este é um documento estritamente informativo para simples conferência e não possui validade como recibo de entrega. A taxa de armazenamento é progressiva e cobrada a cada 10 dias. Os valores totais poderão sofrer alterações até o momento da retirada definitiva no balcão.</p>
+        <p class="receipt-note">Observação: Este é um documento estritamente informativo para simples conferência e não possui validade como recibo de entrega. A taxa base garante até 10 dias de armazenamento; a partir do 11º dia, é cobrado acréscimo de 10% do valor base por dia extra. Os valores totais poderão sofrer alterações até o momento da retirada definitiva no balcão.</p>
     </div>
 </div>
 <div id="render-zone"></div>

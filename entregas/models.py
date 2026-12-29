@@ -1,3 +1,4 @@
+from decimal import Decimal, ROUND_HALF_UP
 from django.db import models
 from django.core.validators import RegexValidator
 from django.core.exceptions import ValidationError
@@ -159,11 +160,12 @@ class Encomenda(models.Model):
             self.valor_cobrado = None 
             self.retirada = None
         
-        elif self.data_entrega and self.valor_base:
+        elif self.data_entrega and self.valor_base is not None:
             dias_estoque = (self.data_entrega - self.data_chegada).days
             if dias_estoque < 0: dias_estoque = 0
-            multiplicador = max(1, dias_estoque // 10)
-            self.valor_calculado = self.valor_base * multiplicador
+            dias_atraso = max(0, dias_estoque - 10)
+            valor_base_dec = Decimal(str(self.valor_base))
+            self.valor_calculado = (valor_base_dec + (valor_base_dec * Decimal('0.10') * dias_atraso)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
 
         super().save(*args, **kwargs)
 

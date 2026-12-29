@@ -500,19 +500,24 @@
                 <span class="mini-title">Preços</span>
                 <h2 class="section-title-text">Quanto custa guardar?</h2>
                 <p class="text-gray-500 text-sm sm:text-base mt-2">
-                    Taxa Base por encomenda, definida pelo tamanho e peso (paga somente na retirada).
+                    Taxa Base por encomenda, definida pelo tamanho e peso.
                 </p>
             </div>
 
+            <!-- SUBTÍTULO 1: PREÇO DA TAXA BASE -->
+            <h3 class="font-display font-bold text-lg sm:text-xl text-azul mb-4 text-center sm:text-left" data-aos="fade-up">
+                Preço da Taxa Base
+            </h3>
+
             <!-- 3 CLASSES DE VALORES (CONTAINERS 100% IGUAIS) -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-10" data-aos="fade-up" data-aos-delay="100">
                 
                 <div class="bg-white rounded-2xl p-5 sm:p-6 border-t-4 border-azul shadow-md text-center flex flex-col justify-between">
                     <div>
                         <div class="w-11 h-11 mx-auto rounded-xl bg-blue-50 text-azul flex items-center justify-center mb-3">
                             <i class="fa-solid fa-cube text-lg"></i>
                         </div>
-                        <h3 class="font-display font-bold text-base sm:text-lg text-azul">Pequeno</h3>
+                        <h4 class="font-display font-bold text-base sm:text-lg text-azul">Pequeno</h4>
                         <p class="text-gray-500 text-xs sm:text-sm mt-1">Menor que caixa de sapato</p>
                     </div>
                     <p class="font-display font-extrabold text-2xl sm:text-3xl text-green-700 mt-4 tracking-tight">R$ 10,00</p>
@@ -523,7 +528,7 @@
                         <div class="w-11 h-11 mx-auto rounded-xl bg-blue-50 text-azul flex items-center justify-center mb-3">
                             <i class="fa-solid fa-box text-lg"></i>
                         </div>
-                        <h3 class="font-display font-bold text-base sm:text-lg text-azul">Médio / Grande</h3>
+                        <h4 class="font-display font-bold text-base sm:text-lg text-azul">Médio / Grande</h4>
                         <p class="text-gray-500 text-xs sm:text-sm mt-1">Maior que caixa de sapato</p>
                     </div>
                     <p class="font-display font-extrabold text-2xl sm:text-3xl text-green-700 mt-4 tracking-tight">R$ 20 a R$ 60</p>
@@ -535,13 +540,18 @@
                         <div class="w-11 h-11 mx-auto rounded-xl bg-blue-50 text-azul flex items-center justify-center mb-3">
                             <i class="fa-solid fa-boxes-stacked text-lg"></i>
                         </div>
-                        <h3 class="font-display font-bold text-base sm:text-lg text-azul">Muito Grande</h3>
+                        <h4 class="font-display font-bold text-base sm:text-lg text-azul">Muito Grande</h4>
                         <p class="text-gray-500 text-xs sm:text-sm mt-1">Móveis, pneus, espelhos...</p>
                     </div>
                     <p class="font-display font-extrabold text-2xl sm:text-3xl text-green-700 mt-4 tracking-tight">R$ 70 a R$ 100</p>
                 </div>
 
             </div>
+
+            <!-- SUBTÍTULO 2: COBRANÇA PELOS DIAS GUARDADOS -->
+            <h3 class="font-display font-bold text-lg sm:text-xl text-azul mb-4 text-center sm:text-left" data-aos="fade-up" data-aos-delay="120">
+                Cobrança pelos dias guardados
+            </h3>
 
             <!-- CÁLCULO DOS DIAS (SIMPLES, DIRETO E EM DESTAQUE) -->
             <div class="bg-white rounded-2xl border border-gray-200 shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="150">
@@ -552,7 +562,7 @@
                             <i class="fa-solid fa-calendar-check text-lg"></i>
                         </div>
                         <div>
-                            <h3 class="font-display font-bold text-base sm:text-lg text-azul">Até 10 dias guardados</h3>
+                            <h4 class="font-display font-bold text-base sm:text-lg text-azul">Até 10 dias guardados</h4>
                             <p class="text-gray-600 text-sm sm:text-base mt-1 leading-relaxed">
                                 Buscando em até <strong>10 dias após a chegada</strong>, você paga apenas a <strong class="text-azul">Taxa Base</strong> do pacote, sem nenhum acréscimo.
                             </p>
@@ -564,29 +574,27 @@
                             <i class="fa-solid fa-clock text-lg"></i>
                         </div>
                         <div>
-                            <h3 class="font-display font-bold text-base sm:text-lg text-vermelho">Mais de 10 dias guardados</h3>
+                            <h4 class="font-display font-bold text-base sm:text-lg text-vermelho">Mais de 10 dias guardados</h4>
                             <p class="text-gray-700 text-sm sm:text-base mt-1 leading-relaxed">
-                                Sua encomenda continua guardada normalmente! A partir do <strong>11º dia</strong>, soma <strong class="text-azul">+10% da Taxa Base por dia extra</strong> <span class="text-gray-600">(ou seja, +R$ 1 por dia a cada R$ 10 de Taxa Base)</span>.
+                                Sua encomenda continua guardada normalmente! A partir do <strong>11º dia</strong>, soma <strong class="text-azul">+10% da Taxa Base por dia extra</strong>.
                             </p>
                         </div>
                     </div>
 
                 </div>
+            </div>
 
-                <!-- EXEMPLOS CLAROS + AVISO COMPLETO DE 120 DIAS -->
-                <div class="bg-gray-50 px-5 sm:px-6 py-4 border-t border-gray-100 text-xs sm:text-sm text-gray-600">
-                    <div class="space-y-1.5">
-                        <p class="font-bold text-azul">Exemplos retirando com 15 dias (5 dias extras):</p>
-                        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-1.5 sm:gap-x-6">
-                            <p>• <strong class="text-gray-700">Taxa Base de R$ 10,00:</strong> R$ 10 + R$ 5 (5 × R$ 1) = <strong class="text-azul">R$ 15,00</strong></p>
-                            <p>• <strong class="text-gray-700">Taxa Base de R$ 20,00:</strong> R$ 20 + R$ 10 (5 × R$ 2) = <strong class="text-azul">R$ 30,00</strong></p>
-                        </div>
-                    </div>
-                    <p class="mt-3 pt-3 border-t border-gray-200/80 text-gray-600 flex items-start gap-2">
-                        <i class="fa-solid fa-triangle-exclamation text-vermelho mt-0.5 flex-shrink-0"></i>
-                        <span><strong class="text-gray-800">Atenção:</strong> Encomendas esquecidas por mais de 120 dias no nosso estoque serão consideradas abandonadas e serão descartadas caso não seja possível entrar em contato com o titular.</span>
-                    </p>
-                </div>
+            <!-- CONTAINER MENOR SEPARADO: AVISO DE 120 DIAS -->
+            <div class="mt-4 bg-white rounded-xl px-4 sm:px-5 py-3.5 border border-gray-200 shadow-sm text-xs sm:text-sm text-gray-600 flex items-start gap-2.5" data-aos="fade-up" data-aos-delay="180">
+                <i class="fa-solid fa-triangle-exclamation text-vermelho mt-0.5 flex-shrink-0"></i>
+                <p><strong class="text-gray-800">Atenção:</strong> Encomendas esquecidas por mais de 120 dias no nosso estoque serão consideradas abandonadas e serão descartadas caso não seja possível entrar em contato com o titular.</p>
+            </div>
+
+            <!-- BOTÃO MINI SIMULADOR DE TAXA -->
+            <div class="mt-6 flex justify-center" data-aos="fade-up" data-aos-delay="200">
+                <button onclick="abrirModalSimuladorTaxa()" type="button" class="inline-flex items-center justify-center gap-2.5 bg-white text-azul hover:bg-azul hover:text-white border-2 border-azul font-display font-bold py-3 px-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 text-sm sm:text-base transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-calculator"></i> Simular valor da taxa
+                </button>
             </div>
 
         </div>
@@ -919,7 +927,7 @@
                             </ul>
                         </div>
 
-                        <p class="mt-4">Mais de 10 dias guardados? Sua encomenda continua guardada normalmente! A partir do <strong class="text-vermelho">11º dia</strong>, soma <strong class="text-azul">+10% da Taxa Base por dia extra</strong> (ou seja, +R$ 1 por dia a cada R$ 10 de Taxa Base). Veja como funciona na prática:</p>
+                        <p class="mt-4">Mais de 10 dias guardados? Sua encomenda continua guardada normalmente! A partir do <strong class="text-vermelho">11º dia</strong>, soma <strong class="text-azul">+10% da Taxa Base por dia extra</strong>. Veja como funciona na prática:</p>
                         <ul class="lista-check space-y-2 mb-4 mt-2">
                             <li><strong>Até 10 dias guardados:</strong> Você paga apenas a <strong class="text-azul">Taxa Base</strong> do pacote (sem nenhum acréscimo).</li>
                             <li><strong>Exemplo 1 (Taxa Base de R$ 10,00):</strong> Retirando com <strong>15 dias</strong> (5 dias extras), você paga <strong class="text-azul">R$ 15,00</strong> (R$ 10 da Taxa Base + R$ 5 pelos 5 dias extras).</li>
@@ -1263,6 +1271,57 @@
         </div>
     </div>
 
+    <!-- MODAL SIMULADOR DE TAXA -->
+    <div id="modal-simulador-taxa" class="fixed inset-0 bg-black/60 z-[60] flex justify-center items-center opacity-0 pointer-events-none transition-opacity duration-300 px-4">
+        <div class="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl relative">
+            <button onclick="fecharModalSimuladorTaxa()" type="button" aria-label="Fechar simulador" class="absolute top-4 right-4 text-gray-400 hover:text-vermelho transition-colors text-2xl w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-red-50 z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="p-6 sm:p-8 pt-10">
+                <div class="flex flex-col items-center text-center mb-6">
+                    <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-calculator text-2xl text-azul"></i>
+                    </div>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-azul mb-2">Simulador de Taxa</h2>
+                    <p class="text-xs sm:text-sm text-gray-600">
+                        Digite a provável Taxa Base do seu pacote e quantos dias pretende demorar para buscar.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label for="sim_taxa_base" class="block text-xs font-bold text-gray-700 mb-1.5">
+                            Provável Taxa Base do pacote
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400 font-bold text-sm pointer-events-none">R$</span>
+                            <input type="number" id="sim_taxa_base" min="1" step="1" value="10" placeholder="Ex: 10" inputmode="decimal" class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-300 rounded-xl text-azul font-bold text-base focus:outline-none focus:ring-2 focus:ring-azul focus:border-azul transition-all">
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-1">Ex: 10 (pequeno) ou 20 a 60 (médio/grande)</p>
+                    </div>
+
+                    <div>
+                        <label for="sim_dias" class="block text-xs font-bold text-gray-700 mb-1.5">
+                            Quantos dias até buscar?
+                        </label>
+                        <div class="relative">
+                            <input type="number" id="sim_dias" min="1" max="120" step="1" value="15" placeholder="Ex: 15" inputmode="numeric" class="w-full pl-4 pr-14 py-3 bg-gray-50 border border-gray-300 rounded-xl text-azul font-bold text-base focus:outline-none focus:ring-2 focus:ring-azul focus:border-azul transition-all">
+                            <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 font-medium text-xs pointer-events-none">dias</span>
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-1">Tempo desde a chegada até a retirada</p>
+                    </div>
+
+                    <div class="bg-gray-50 border-2 border-dashed border-gray-300 rounded-xl py-4 px-5 mt-2 flex flex-col items-center justify-center text-center">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Valor estimado na retirada</span>
+                        <span id="sim_resultado_valor" class="font-display font-black text-3xl sm:text-4xl text-vermelho tracking-tight">R$ 15,00</span>
+                        <span id="sim_resultado_detalhe" class="text-xs text-gray-600 mt-1.5 leading-snug">Base R$ 10,00 + R$ 5,00 (5 dias extras)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init({
@@ -1312,6 +1371,80 @@
                     summaryText.innerHTML = '<i class="fa-solid fa-circle-info text-lg"></i> Ler explicação detalhada';
                 }
             });
+        }
+
+        // --- SISTEMA DO MODAL SIMULADOR DE TAXA ---
+        const modalSimuladorTaxa = document.getElementById('modal-simulador-taxa');
+        const simTaxaInput = document.getElementById('sim_taxa_base');
+        const simDiasInput = document.getElementById('sim_dias');
+        const simResultadoValor = document.getElementById('sim_resultado_valor');
+        const simResultadoDetalhe = document.getElementById('sim_resultado_detalhe');
+
+        function abrirModalSimuladorTaxa() {
+            if (!modalSimuladorTaxa) return;
+            modalSimuladorTaxa.classList.remove('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = 'hidden';
+            atualizarSimuladorTaxa();
+        }
+
+        function fecharModalSimuladorTaxa() {
+            if (!modalSimuladorTaxa) return;
+            modalSimuladorTaxa.classList.add('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = '';
+        }
+
+        if (modalSimuladorTaxa) {
+            modalSimuladorTaxa.addEventListener('click', function(e) {
+                if (e.target === modalSimuladorTaxa) {
+                    fecharModalSimuladorTaxa();
+                }
+            });
+        }
+
+        function formatarRealSimulador(valor) {
+            return 'R$ ' + valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function atualizarSimuladorTaxa() {
+            if (!simTaxaInput || !simDiasInput || !simResultadoValor || !simResultadoDetalhe) return;
+
+            const taxaBase = parseFloat(String(simTaxaInput.value).replace(',', '.'));
+            const dias = parseInt(simDiasInput.value, 10);
+
+            if (isNaN(taxaBase) || taxaBase <= 0 || isNaN(dias) || dias <= 0) {
+                simResultadoValor.innerText = 'R$ 0,00';
+                simResultadoDetalhe.innerText = 'Digite a Taxa Base e a quantidade de dias.';
+                simResultadoDetalhe.className = 'text-xs text-gray-500 mt-1.5 leading-snug';
+                return;
+            }
+
+            if (dias > 120) {
+                simResultadoValor.innerText = 'Prazo excedido';
+                simResultadoDetalhe.innerText = 'Acima de 120 dias a encomenda é considerada abandonada e descartada.';
+                simResultadoDetalhe.className = 'text-xs text-vermelho font-semibold mt-1.5 leading-snug';
+                return;
+            }
+
+            const diasExtras = Math.max(0, dias - 10);
+            const acrescimo = Math.round((taxaBase * 0.10 * diasExtras) * 100) / 100;
+            const total = Math.round((taxaBase + acrescimo) * 100) / 100;
+
+            simResultadoValor.innerText = formatarRealSimulador(total);
+
+            if (diasExtras === 0) {
+                simResultadoDetalhe.innerText = 'Dentro dos 10 dias inclusos (sem acréscimo).';
+                simResultadoDetalhe.className = 'text-xs text-green-700 font-medium mt-1.5 leading-snug';
+            } else {
+                const labelDia = diasExtras === 1 ? '1 dia extra' : diasExtras + ' dias extras';
+                simResultadoDetalhe.innerText = 'Base ' + formatarRealSimulador(taxaBase) + ' + ' + formatarRealSimulador(acrescimo) + ' (' + labelDia + ')';
+                simResultadoDetalhe.className = 'text-xs text-gray-600 mt-1.5 leading-snug';
+            }
+        }
+
+        if (simTaxaInput && simDiasInput) {
+            simTaxaInput.addEventListener('input', atualizarSimuladorTaxa);
+            simDiasInput.addEventListener('input', atualizarSimuladorTaxa);
+            atualizarSimuladorTaxa();
         }
 
         // --- SISTEMA DO MODAL DE CADASTRO ---

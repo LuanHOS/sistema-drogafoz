@@ -461,9 +461,9 @@
                         </h3>
                         <p class="text-gray-500 mb-6 text-sm sm:text-base">Cobramos uma taxa pelo recebimento e segurança da sua encomenda.</p>
                         <ul class="lista-check space-y-4 text-gray-600 text-sm sm:text-base flex-grow">
-                            <li><strong class="text-gray-800">Valor base a partir de R$ 10,00</strong> por encomenda (pode ser um valor maior dependendo do tamanho e peso).</li>
-                            <li>A taxa base garante até <strong class="text-gray-800">10 dias de armazenamento</strong>.</li>
-                            <li><strong class="text-gray-800">A partir do 11º dia, é cobrado um acréscimo de +10% do valor da taxa base por dia extra.</strong></li>
+                            <li><strong class="text-gray-800">Taxa Base a partir de R$ 10,00</strong> por encomenda (pode ser maior dependendo do tamanho e peso).</li>
+                            <li>A Taxa Base garante até <strong class="text-gray-800">10 dias de armazenamento</strong>.</li>
+                            <li><strong class="text-gray-800">A partir do 11º dia, é cobrado um acréscimo de +10% da Taxa Base por dia extra.</strong></li>
                             <li>O pagamento é efetuado presencialmente na hora da retirada.</li>
                             <li>Encomendas grandes (móveis, pneus) exigem aviso prévio para reserva de espaço.</li>
                         </ul>
@@ -500,7 +500,7 @@
                 <span class="mini-title">Preços</span>
                 <h2 class="section-title-text">Quanto custa guardar?</h2>
                 <p class="text-gray-500 text-sm sm:text-base mt-2">
-                    Taxa por encomenda, definida pelo tamanho e peso (paga somente na retirada).
+                    Taxa Base por encomenda, definida pelo tamanho e peso (paga somente na retirada).
                 </p>
             </div>
 
@@ -529,7 +529,8 @@
                     <p class="font-display font-extrabold text-2xl sm:text-3xl text-green-700 mt-4 tracking-tight">R$ 20 a R$ 60</p>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 sm:p-6 border-t-4 border-azul shadow-md text-center flex flex-col justify-between">
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border-t-4 border-azul shadow-md text-center flex flex-col justify-between relative">
+                    <span class="absolute top-3 right-3 text-[10px] font-extrabold uppercase tracking-wider text-vermelho bg-red-50 border border-red-200 px-2.5 py-0.5 rounded-full">Avisar antes</span>
                     <div>
                         <div class="w-11 h-11 mx-auto rounded-xl bg-blue-50 text-azul flex items-center justify-center mb-3">
                             <i class="fa-solid fa-boxes-stacked text-lg"></i>
@@ -552,7 +553,9 @@
                         </div>
                         <div>
                             <h3 class="font-display font-bold text-base sm:text-lg text-azul">Até 10 dias guardados</h3>
-                            <p class="text-gray-600 text-sm sm:text-base mt-1">Paga apenas o valor acima, sem nenhum acréscimo.</p>
+                            <p class="text-gray-600 text-sm sm:text-base mt-1 leading-relaxed">
+                                Buscando em até <strong>10 dias após a chegada</strong>, você paga apenas a <strong class="text-azul">Taxa Base</strong> do pacote, sem nenhum acréscimo.
+                            </p>
                         </div>
                     </div>
 
@@ -561,22 +564,27 @@
                             <i class="fa-solid fa-clock text-lg"></i>
                         </div>
                         <div>
-                            <h3 class="font-display font-bold text-base sm:text-lg text-vermelho">Passou de 10 dias? Continua guardado!</h3>
-                            <p class="text-gray-700 text-sm sm:text-base mt-1">A partir do <strong>11º dia</strong>, soma <strong class="text-azul">+10% da taxa por dia extra</strong>.</p>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-vermelho">Mais de 10 dias guardados</h3>
+                            <p class="text-gray-700 text-sm sm:text-base mt-1 leading-relaxed">
+                                Sua encomenda continua guardada normalmente! A partir do <strong>11º dia</strong>, soma <strong class="text-azul">+10% da Taxa Base por dia extra</strong> <span class="text-gray-600">(ou seja, +R$ 1 por dia a cada R$ 10 de Taxa Base)</span>.
+                            </p>
                         </div>
                     </div>
 
                 </div>
 
-                <!-- EXEMPLOS DISCRETOS + LIMITE DE 120 DIAS -->
-                <div class="bg-gray-50 px-5 py-3.5 border-t border-gray-100 text-xs sm:text-sm text-gray-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                    <p>
-                        <strong class="text-gray-700">Exemplos (15 dias = 5 extras):</strong>
-                        Taxa de R$ 10 → <strong class="text-gray-800">R$ 15</strong> (+R$ 1/dia) &nbsp;•&nbsp;
-                        Taxa de R$ 20 → <strong class="text-gray-800">R$ 30</strong> (+R$ 2/dia)
-                    </p>
-                    <p class="text-gray-400 sm:text-right flex-shrink-0">
-                        Prazo máximo em estoque: 120 dias.
+                <!-- EXEMPLOS CLAROS + AVISO COMPLETO DE 120 DIAS -->
+                <div class="bg-gray-50 px-5 sm:px-6 py-4 border-t border-gray-100 text-xs sm:text-sm text-gray-600">
+                    <div class="space-y-1.5">
+                        <p class="font-bold text-azul">Exemplos retirando com 15 dias (5 dias extras):</p>
+                        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-1.5 sm:gap-x-6">
+                            <p>• <strong class="text-gray-700">Taxa Base de R$ 10,00:</strong> R$ 10 + R$ 5 (5 × R$ 1) = <strong class="text-azul">R$ 15,00</strong></p>
+                            <p>• <strong class="text-gray-700">Taxa Base de R$ 20,00:</strong> R$ 20 + R$ 10 (5 × R$ 2) = <strong class="text-azul">R$ 30,00</strong></p>
+                        </div>
+                    </div>
+                    <p class="mt-3 pt-3 border-t border-gray-200/80 text-gray-600 flex items-start gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-vermelho mt-0.5 flex-shrink-0"></i>
+                        <span><strong class="text-gray-800">Atenção:</strong> Encomendas esquecidas por mais de 120 dias no nosso estoque serão consideradas abandonadas e serão descartadas caso não seja possível entrar em contato com o titular.</span>
                     </p>
                 </div>
             </div>
@@ -877,7 +885,7 @@
                         </span>
                     </summary>
                     <div class="p-5 sm:p-6 pt-2 text-gray-600 bg-white border-t border-gray-100 space-y-3 text-sm sm:text-base">
-                        <p>A taxa base de armazenamento é cobrada por encomenda e garante <strong class="text-azul">até 10 dias guardados</strong>. O valor da taxa base é definido de acordo com o tamanho e o peso do pacote:</p>
+                        <p>A Taxa Base de armazenamento é cobrada por encomenda e garante <strong class="text-azul">até 10 dias guardados</strong>. A Taxa Base é definida de acordo com o tamanho e o peso do pacote:</p>
                         
                         <div class="bg-blue-50/50 border border-blue-100 rounded-xl p-4 sm:p-5 my-4">
                             <ul class="space-y-4">
@@ -911,11 +919,11 @@
                             </ul>
                         </div>
 
-                        <p class="mt-4">Passou de 10 dias? A partir do <strong class="text-vermelho">11º dia</strong>, é cobrado um acréscimo de <strong class="text-azul">+10% do valor da taxa base por dia extra de atraso</strong>. Veja como funciona na prática:</p>
+                        <p class="mt-4">Mais de 10 dias guardados? Sua encomenda continua guardada normalmente! A partir do <strong class="text-vermelho">11º dia</strong>, soma <strong class="text-azul">+10% da Taxa Base por dia extra</strong> (ou seja, +R$ 1 por dia a cada R$ 10 de Taxa Base). Veja como funciona na prática:</p>
                         <ul class="lista-check space-y-2 mb-4 mt-2">
-                            <li><strong>Até 10 dias guardados:</strong> Você paga apenas a <strong class="text-azul">taxa base normal</strong> (sem nenhum acréscimo).</li>
-                            <li><strong>Exemplo 1 (Taxa base de R$ 10,00):</strong> Se retirar com <strong>15 dias</strong> (5 dias de atraso), você paga <strong class="text-azul">Total: R$ 15,00</strong> (R$ 10,00 da taxa base + R$ 1,00 por dia extra).</li>
-                            <li><strong>Exemplo 2 (Taxa base de R$ 20,00):</strong> Se retirar com <strong>15 dias</strong> (5 dias de atraso), você paga <strong class="text-azul">Total: R$ 30,00</strong> (R$ 20,00 da taxa base + R$ 2,00 por dia extra).</li>
+                            <li><strong>Até 10 dias guardados:</strong> Você paga apenas a <strong class="text-azul">Taxa Base</strong> do pacote (sem nenhum acréscimo).</li>
+                            <li><strong>Exemplo 1 (Taxa Base de R$ 10,00):</strong> Retirando com <strong>15 dias</strong> (5 dias extras), você paga <strong class="text-azul">R$ 15,00</strong> (R$ 10 da Taxa Base + R$ 5 pelos 5 dias extras).</li>
+                            <li><strong>Exemplo 2 (Taxa Base de R$ 20,00):</strong> Retirando com <strong>15 dias</strong> (5 dias extras), você paga <strong class="text-azul">R$ 30,00</strong> (R$ 20 da Taxa Base + R$ 10 pelos 5 dias extras).</li>
                         </ul>
                         <p><strong>Atenção:</strong> Encomendas esquecidas por mais de 120 dias no nosso estoque serão consideradas abandonadas e serão descartadas caso não seja possível entrar em contato com o titular.</p>
                     </div>

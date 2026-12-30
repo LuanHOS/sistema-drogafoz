@@ -1164,218 +1164,174 @@
     </div>
 
     <!-- ========================================================================= -->
-    <!-- MODAL TUTORIAL NÃO PULÁVEL PARA NOVOS CLIENTES ("AINDA NÃO SOU CLIENTE")  -->
+    <!-- MODAL TUTORIAL GUIADO PARA NOVOS CLIENTES ("AINDA NÃO SOU CLIENTE")       -->
     <!-- ========================================================================= -->
     <div id="modal-boas-vindas" class="fixed inset-0 bg-azul/80 backdrop-blur-sm z-[60] flex justify-center items-center opacity-0 pointer-events-none transition-opacity duration-300 px-3 sm:px-4 py-4">
         <div id="modal-boas-vindas-box" class="bg-white rounded-3xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300">
             
             <!-- Barra de Progresso Superior -->
             <div class="w-full h-1.5 bg-gray-100 flex-shrink-0">
-                <div id="tutorial-progress-bar" class="h-full bg-vermelho transition-all duration-500 ease-out" style="width: 14.28%;"></div>
+                <div id="tutorial-progress-bar" class="h-full bg-vermelho transition-all duration-500 ease-out" style="width: 16.66%;"></div>
             </div>
 
-            <!-- Cabeçalho Minimalista (Sem botão X para manter o fluxo guiado) -->
+            <!-- Cabeçalho Minimalista (com X discreto no canto superior direito) -->
             <div class="px-6 pt-5 pb-3 flex items-center justify-between flex-shrink-0">
                 <span id="tutorial-step-badge" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider font-display text-azul bg-blue-50 px-3 py-1 rounded-full">
-                    <i class="fa-solid fa-sparkles text-vermelho"></i> Guia DrogaFoz
+                    <i class="fa-solid fa-hand-sparkles text-vermelho"></i> Boas-vindas
                 </span>
-                <span id="tutorial-step-counter" class="text-xs font-display font-bold text-gray-400">
-                    1 de 7
-                </span>
+                <div class="flex items-center gap-2.5">
+                    <span id="tutorial-step-counter" class="text-xs font-display font-bold text-gray-400">
+                        1 de 6
+                    </span>
+                    <button onclick="fecharModalBoasVindas()" type="button" aria-label="Fechar guia" class="w-7 h-7 rounded-full text-gray-300 hover:text-gray-500 hover:bg-gray-100 flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
             </div>
 
-            <!-- Área Deslizante (Slides) -->
+            <!-- Área Deslizante (6 Slides) -->
             <div class="overflow-hidden w-full flex-1 flex">
                 <div id="tutorial-track" class="tutorial-track flex w-full">
 
-                    <!-- SLIDE 1: BOAS-VINDAS + QUEM SOMOS -->
+                    <!-- SLIDE 1: QUEM SOMOS, SERVIÇO AUTÔNOMO E O QUE TEM NO SITE -->
                     <div class="tutorial-slide w-full flex-shrink-0 px-6 sm:px-8 pt-2 pb-5 overflow-y-auto flex flex-col justify-center">
-                        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-azul to-azul-light text-white flex items-center justify-center shadow-lg mb-5">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-azul to-azul-light text-white flex items-center justify-center shadow-md mb-4">
                             <i class="fa-solid fa-box-open text-2xl"></i>
                         </div>
-                        <h2 class="font-display font-bold text-2xl text-azul text-center leading-tight mb-3">
+                        <h2 class="font-display font-bold text-xl sm:text-2xl text-azul text-center leading-tight mb-2.5">
                             Bem-vindo(a) à DrogaFoz!
                         </h2>
-                        <p class="text-gray-600 text-sm sm:text-base text-center leading-relaxed mb-6">
-                            Somos uma farmácia tradicional em Foz do Iguaçu, bem próxima à <strong class="text-azul">Ponte da Amizade</strong>, e oferecemos um ponto de retirada seguro para suas compras online no Brasil.
+                        <p class="text-gray-600 text-sm text-center leading-relaxed mb-4">
+                            Somos uma farmácia na <strong class="text-azul">Vila Portes</strong> (perto da Ponte da Amizade) e atuamos de forma <strong class="text-azul">autônoma e independente</strong>, recebendo e guardando encomendas de <strong class="text-azul">qualquer loja online ou Correios</strong> — sem vínculo ou contrato com nenhuma empresa e sem fazer envios.
                         </p>
 
-                        <div class="grid grid-cols-3 gap-2.5 mb-5">
-                            <div class="bg-cinza border border-gray-100 rounded-xl p-3 text-center">
-                                <i class="fa-solid fa-shield-heart text-vermelho text-lg mb-1.5"></i>
-                                <p class="text-xs font-bold text-azul leading-tight">Estoque Seguro</p>
-                            </div>
-                            <div class="bg-cinza border border-gray-100 rounded-xl p-3 text-center">
-                                <i class="fa-solid fa-earth-americas text-azul text-lg mb-1.5"></i>
-                                <p class="text-xs font-bold text-azul leading-tight">Brasileiros e Estrangeiros</p>
-                            </div>
-                            <div class="bg-cinza border border-gray-100 rounded-xl p-3 text-center">
-                                <i class="fa-solid fa-hand-holding-heart text-green-600 text-lg mb-1.5"></i>
-                                <p class="text-xs font-bold text-azul leading-tight">Sem Mensalidade</p>
+                        <div class="bg-cinza border border-gray-200 rounded-2xl p-4 mb-3">
+                            <p class="text-xs font-display font-bold text-azul uppercase tracking-wide mb-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-compass text-vermelho"></i> O que você encontra no site completo:
+                            </p>
+                            <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-gray-600">
+                                <span><strong class="text-azul">• Como Funciona:</strong> passo a passo</span>
+                                <span><strong class="text-azul">• Regras:</strong> cuidados essenciais</span>
+                                <span><strong class="text-azul">• Preços:</strong> taxas e simulador</span>
+                                <span><strong class="text-azul">• Horários e FAQ:</strong> tira-dúvidas</span>
                             </div>
                         </div>
 
                         <p class="text-xs text-gray-400 text-center">
-                            Toque na seta vermelha abaixo para entender tudo em menos de 1 minuto.
+                            Toque na seta vermelha abaixo para ver o resumo rápido antes de começar.
                         </p>
                     </div>
 
-                    <!-- SLIDE 2: COMO FUNCIONA + O QUE ACONTECE APÓS CADASTRAR -->
+                    <!-- SLIDE 2: PRIMEIRO PASSO — CADASTRO OBRIGATÓRIO -->
                     <div class="tutorial-slide w-full flex-shrink-0 px-6 sm:px-8 pt-2 pb-5 overflow-y-auto flex flex-col justify-center">
                         <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-vermelho flex items-center justify-center mb-4">
-                            <i class="fa-solid fa-list-check text-2xl"></i>
+                            <i class="fa-solid fa-user-plus text-2xl"></i>
                         </div>
-                        <h2 class="font-display font-bold text-xl sm:text-2xl text-azul text-center leading-tight mb-2">
-                            Como funciona na prática?
+                        <h2 class="font-display font-bold text-xl sm:text-2xl text-azul text-center leading-tight mb-2.5">
+                            1º Passo: Faça seu Cadastro
                         </h2>
-                        <p class="text-xs sm:text-sm text-gray-500 text-center mb-5">
-                            Antes de enviar qualquer compra, o <strong class="text-vermelho">cadastro é obrigatório</strong>.
+                        <p class="text-gray-600 text-sm text-center leading-relaxed mb-5">
+                            Antes de enviar qualquer compra para a farmácia, é <strong class="text-vermelho">obrigatório fazer seu cadastro</strong> (gratuito e sem mensalidade).
                         </p>
 
-                        <div class="space-y-3 mb-5">
-                            <div class="flex items-start gap-3 bg-cinza rounded-xl p-3 border border-gray-100">
-                                <span class="w-7 h-7 rounded-full bg-vermelho text-white font-display font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
-                                <div class="text-xs sm:text-sm text-gray-600 leading-snug">
-                                    <strong class="text-azul block">Faça seu cadastro aqui no site</strong>
-                                    Ao preencher seus dados (CPF ou Doc. Estrangeiro), o formulário abre o nosso <strong class="text-green-700">WhatsApp</strong> com a mensagem pronta.
-                                </div>
+                        <div class="space-y-3 mb-4">
+                            <div class="flex items-start gap-3 bg-blue-50/70 border border-blue-100 rounded-xl p-3.5">
+                                <span class="w-8 h-8 rounded-lg bg-azul text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                </span>
+                                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                                    Assim que você concluir o cadastro, <strong class="text-azul">um funcionário nosso enviará pelo WhatsApp todos os dados prontos</strong> para você preencher o endereço nos sites de compra da maneira correta.
+                                </p>
                             </div>
 
-                            <div class="flex items-start gap-3 bg-blue-50/70 rounded-xl p-3 border border-blue-100">
-                                <span class="w-7 h-7 rounded-full bg-azul text-white font-display font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
-                                <div class="text-xs sm:text-sm text-gray-700 leading-snug">
-                                    <strong class="text-azul block">Nós respondemos no WhatsApp</strong>
-                                    Confirmamos seu registro e <strong class="text-azul">enviamos de volta o endereço certinho da farmácia e o seu código #ID</strong>.
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-3 bg-cinza rounded-xl p-3 border border-gray-100">
-                                <span class="w-7 h-7 rounded-full bg-azul text-white font-display font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
-                                <div class="text-xs sm:text-sm text-gray-600 leading-snug">
-                                    <strong class="text-azul block">Compre, acompanhe e retire</strong>
-                                    Use os dados nas suas lojas favoritas, confira a chegada no site e busque pagando só no balcão.
-                                </div>
+                            <div class="flex items-start gap-3 bg-cinza border border-gray-200 rounded-xl p-3.5">
+                                <span class="w-8 h-8 rounded-lg bg-vermelho text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </span>
+                                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                    <strong class="text-azul">Não precisa sair agora:</strong> ao final deste guia rápido haverá um botão direto para você realizar o seu cadastro.
+                                </p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- SLIDE 3: A IMPORTÂNCIA DO #ID + ENDEREÇO -->
+                    <!-- SLIDE 3: NOME COMPLETO E A IMPORTÂNCIA DO #ID -->
                     <div class="tutorial-slide w-full flex-shrink-0 px-6 sm:px-8 pt-2 pb-5 overflow-y-auto flex flex-col justify-center">
                         <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-vermelho flex items-center justify-center mb-4">
                             <i class="fa-solid fa-hashtag text-2xl"></i>
                         </div>
                         <h2 class="font-display font-bold text-xl sm:text-2xl text-azul text-center leading-tight mb-2">
-                            O segredo da entrega: seu #ID
-                        </h2>
-                        <p class="text-xs sm:text-sm text-gray-600 text-center leading-relaxed mb-4">
-                            Atendemos <strong class="text-azul">muitos clientes todos os dias</strong>. O <strong class="text-vermelho">#ID</strong> é o código único que diferencia você dos demais e evita erros, demoras ou devoluções.
-                        </p>
-
-                        <!-- Mini Etiqueta Visual -->
-                        <div class="bg-azul text-white rounded-2xl p-4 shadow-md mb-4 font-mono text-xs space-y-2 border border-white/10">
-                            <div class="flex items-center justify-between border-b border-white/15 pb-1.5">
-                                <span class="text-blue-200 font-sans">Destinatário:</span>
-                                <span class="font-sans font-bold text-white">SEU NOME COMPLETO</span>
-                            </div>
-                            <div class="flex items-center justify-between border-b border-white/15 pb-1.5">
-                                <span class="text-blue-200 font-sans">Endereço:</span>
-                                <span class="font-sans font-medium text-right">R. Santo Rafagnin, 40</span>
-                            </div>
-                            <div class="flex items-center justify-between bg-white/15 -mx-2 px-2.5 py-2 rounded-lg border border-white/25">
-                                <span class="font-sans font-bold text-white">Complemento:</span>
-                                <span class="bg-vermelho text-white font-mono font-black px-2.5 py-0.5 rounded text-sm tracking-wider shadow-sm">#ID1234</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-red-50 border border-red-100 rounded-xl p-3 text-xs text-gray-700 leading-relaxed flex items-start gap-2.5">
-                            <i class="fa-solid fa-triangle-exclamation text-vermelho mt-0.5 flex-shrink-0"></i>
-                            <span><strong>Extremamente importante:</strong> Coloque <strong>#ID + os 4 últimos dígitos do seu documento</strong> no Complemento e <strong>nunca</strong> escreva "DrogaFoz" no nome do destinatário.</span>
-                        </div>
-                    </div>
-
-                    <!-- SLIDE 4: FERRAMENTA DE CONSULTA DE ENCOMENDAS -->
-                    <div class="tutorial-slide w-full flex-shrink-0 px-6 sm:px-8 pt-2 pb-5 overflow-y-auto flex flex-col justify-center">
-                        <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-azul flex items-center justify-center mb-4">
-                            <i class="fa-solid fa-magnifying-glass-location text-2xl"></i>
-                        </div>
-                        <h2 class="font-display font-bold text-xl sm:text-2xl text-azul text-center leading-tight mb-2">
-                            Consulte antes de sair de casa
-                        </h2>
-                        <p class="text-xs sm:text-sm text-gray-600 text-center leading-relaxed mb-4">
-                            Nosso site tem a ferramenta <strong class="text-azul">"Consultar Encomenda"</strong> (botão vermelho no topo) para você nunca perder viagem.
-                        </p>
-
-                        <!-- Mockup Visual da Consulta -->
-                        <div class="bg-cinza border border-gray-200 rounded-2xl p-4 mb-4 space-y-3">
-                            <div class="bg-white rounded-xl border border-gray-200 px-3.5 py-2.5 flex items-center justify-between text-xs text-gray-500">
-                                <span><i class="fa-regular fa-id-card text-azul mr-2"></i>Digite seu CPF ou Doc. Estrangeiro</span>
-                                <span class="bg-vermelho text-white font-bold px-2.5 py-1 rounded-md text-[10px]">Buscar</span>
-                            </div>
-                            <div class="bg-green-50 border border-green-200 rounded-xl p-3 flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center flex-shrink-0">
-                                    <i class="fa-solid fa-check text-xs"></i>
-                                </span>
-                                <div class="text-xs leading-snug">
-                                    <strong class="text-green-800 block">O que ela informa na hora:</strong>
-                                    <span class="text-green-700">Quantas encomendas já foram lançadas no nosso estoque, a data de chegada e se estão prontas para retirada.</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="text-xs text-gray-600 bg-blue-50/70 border border-blue-100 rounded-xl p-3 flex items-start gap-2">
-                            <i class="fa-brands fa-whatsapp text-green-600 text-sm mt-0.5 flex-shrink-0"></i>
-                            <span>Sua entrega exige <strong>Palavra-Chave</strong> (Mercado Livre/Shopee)? Basta nos avisar antes pelo WhatsApp.</span>
-                        </p>
-                    </div>
-
-                    <!-- SLIDE 5: REGRAS ESSENCIAIS -->
-                    <div class="tutorial-slide w-full flex-shrink-0 px-6 sm:px-8 pt-2 pb-5 overflow-y-auto flex flex-col justify-center">
-                        <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-vermelho flex items-center justify-center mb-4">
-                            <i class="fa-solid fa-shield-halved text-2xl"></i>
-                        </div>
-                        <h2 class="font-display font-bold text-xl sm:text-2xl text-azul text-center leading-tight mb-2">
-                            4 Regras de Ouro
+                            O que nunca pode faltar na compra
                         </h2>
                         <p class="text-xs sm:text-sm text-gray-500 text-center mb-4">
-                            O combinado para tudo funcionar com segurança e sem surpresas.
+                            Ao preencher o endereço nos sites de compra, duas informações são indispensáveis:
                         </p>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <div class="bg-cinza border border-gray-100 rounded-xl p-3.5">
-                                <div class="flex items-center gap-2 mb-1">
-                                    <i class="fa-solid fa-store text-azul text-sm"></i>
-                                    <strong class="text-azul text-xs sm:text-sm">Só Recebimento</strong>
+                        <div class="space-y-3 mb-4">
+                            <div class="bg-cinza border border-gray-200 rounded-xl p-3.5 flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-azul text-white font-display font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                                <div class="text-xs sm:text-sm text-gray-600 leading-snug">
+                                    <strong class="text-azul block mb-0.5">Seu Nome Completo no Destinatário</strong>
+                                    Coloque sempre o seu nome completo — <strong class="text-vermelho">nunca</strong> escreva "Farmácia DrogaFoz" no lugar do seu nome.
                                 </div>
-                                <p class="text-xs text-gray-600 leading-snug">Somos independentes. Não temos vínculo com lojas/Correios e <strong>não fazemos envios</strong>.</p>
                             </div>
 
-                            <div class="bg-cinza border border-gray-100 rounded-xl p-3.5">
-                                <div class="flex items-center gap-2 mb-1">
-                                    <i class="fa-solid fa-circle-xmark text-vermelho text-sm"></i>
-                                    <strong class="text-azul text-xs sm:text-sm">Tudo Pré-Pago</strong>
+                            <div class="bg-red-50/70 border border-red-200 rounded-xl p-3.5 flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-vermelho text-white font-display font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                                <div class="text-xs sm:text-sm text-gray-700 leading-snug">
+                                    <strong class="text-vermelho block mb-0.5">Seu código #ID no Complemento</strong>
+                                    Atendemos muitos clientes todos os dias. O <strong class="text-azul">#ID</strong> é o seu código exclusivo de identificação — é ele que diferencia você de outros clientes e evita qualquer erro ou confusão com o seu pacote.
                                 </div>
-                                <p class="text-xs text-gray-600 leading-snug">Não pagamos frete a cobrar nem taxas alfandegárias na entrega (pacote é recusado).</p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gray-500 text-center bg-blue-50/70 border border-blue-100 rounded-xl p-3 leading-snug">
+                            <i class="fa-solid fa-circle-info text-azul mr-1"></i>
+                            Fique tranquilo(a): <strong>seu #ID é fornecido pela nossa equipe após o cadastro</strong>, junto com o endereço da farmácia.
+                        </p>
+                    </div>
+
+                    <!-- SLIDE 4: FERRAMENTAS ÚTEIS DO SITE -->
+                    <div class="tutorial-slide w-full flex-shrink-0 px-6 sm:px-8 pt-2 pb-5 overflow-y-auto flex flex-col justify-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-azul flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-magnifying-glass text-2xl"></i>
+                        </div>
+                        <h2 class="font-display font-bold text-xl sm:text-2xl text-azul text-center leading-tight mb-2">
+                            Ferramentas do nosso site
+                        </h2>
+                        <p class="text-xs sm:text-sm text-gray-500 text-center mb-4">
+                            Tudo foi pensado para facilitar sua rotina e evitar viagens perdidas:
+                        </p>
+
+                        <div class="space-y-3">
+                            <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 flex items-start gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-vermelho text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                                </span>
+                                <div class="text-xs sm:text-sm text-gray-700 leading-snug">
+                                    <strong class="text-azul block mb-0.5">Consultar Encomenda (botão no topo)</strong>
+                                    Digite seu documento para conferir na hora se seus pacotes já chegaram, há quantos dias estão guardados e o valor atualizado antes de vir buscar.
+                                </div>
                             </div>
 
-                            <div class="bg-cinza border border-gray-100 rounded-xl p-3.5">
-                                <div class="flex items-center gap-2 mb-1">
-                                    <i class="fa-solid fa-ban text-vermelho text-sm"></i>
-                                    <strong class="text-azul text-xs sm:text-sm">Itens Proibidos</strong>
+                            <div class="bg-cinza border border-gray-200 rounded-xl p-3.5 flex items-start gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-azul text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-calculator text-xs"></i>
+                                </span>
+                                <div class="text-xs sm:text-sm text-gray-600 leading-snug">
+                                    <strong class="text-azul block mb-0.5">Simulador, #ID e FAQ no site</strong>
+                                    Na seção <strong>Preços</strong> você simula valores, na seção <strong>Endereço</strong> consulta seu #ID se esquecer, e no final tem o <strong>FAQ</strong> com respostas rápidas.
                                 </div>
-                                <p class="text-xs text-gray-600 leading-snug">Não aceitamos perecíveis, itens que exijam refrigeração ou produtos ilegais.</p>
                             </div>
 
-                            <div class="bg-cinza border border-gray-100 rounded-xl p-3.5">
-                                <div class="flex items-center gap-2 mb-1">
-                                    <i class="fa-regular fa-id-card text-azul text-sm"></i>
-                                    <strong class="text-azul text-xs sm:text-sm">Retirada Segura</strong>
-                                </div>
-                                <p class="text-xs text-gray-600 leading-snug">Exige documento. Terceiros só retiram com aviso no WhatsApp + foto do documento do titular.</p>
-                            </div>
+                            <p class="text-xs text-gray-600 bg-green-50/70 border border-green-100 rounded-xl p-3 flex items-start gap-2">
+                                <i class="fa-brands fa-whatsapp text-green-600 text-sm mt-0.5 flex-shrink-0"></i>
+                                <span>Sua compra exige <strong>Palavra-Chave</strong> para o entregador? Avise antes no nosso WhatsApp.</span>
+                            </p>
                         </div>
                     </div>
 
-                    <!-- SLIDE 6: VALORES E PAGAMENTO (RESUMO) -->
+                    <!-- SLIDE 5: PREÇOS E PRAZO (RESUMO) -->
                     <div class="tutorial-slide w-full flex-shrink-0 px-6 sm:px-8 pt-2 pb-5 overflow-y-auto flex flex-col justify-center">
                         <div class="w-14 h-14 mx-auto rounded-2xl bg-green-50 text-green-700 flex items-center justify-center mb-4">
                             <i class="fa-solid fa-tags text-2xl"></i>
@@ -1384,7 +1340,7 @@
                             Quanto custa guardar?
                         </h2>
                         <p class="text-xs sm:text-sm text-gray-500 text-center mb-4">
-                            Taxa única por pacote (definida pelo tamanho), cobrada só na retirada.
+                            A <strong class="text-azul">Taxa Base</strong> é cobrada por pacote, conforme tamanho e peso:
                         </p>
 
                         <!-- 3 Caixas de Preço Compactas -->
@@ -1409,65 +1365,57 @@
                             </div>
                         </div>
 
-                        <!-- Dias + Pagamento -->
                         <div class="space-y-2.5 mb-3">
                             <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3 text-xs text-gray-700 flex items-start gap-2.5">
                                 <i class="fa-solid fa-calendar-check text-azul mt-0.5 flex-shrink-0"></i>
-                                <span>A Taxa Base cobre <strong>até 10 dias</strong>. A partir do 11º dia, soma <strong>+10% ao dia</strong> (limite de 120 dias).</span>
+                                <span>A Taxa Base garante <strong>até 10 dias guardados</strong>. A partir do 11º dia, continua guardado somando <strong>+10% da Taxa Base por dia extra</strong> (limite de 120 dias).</span>
                             </div>
                             <div class="bg-green-50/70 border border-green-100 rounded-xl p-3 text-xs text-gray-700 flex items-start gap-2.5">
                                 <i class="fa-solid fa-wallet text-green-700 mt-0.5 flex-shrink-0"></i>
-                                <span><strong>Pagamento só no balcão:</strong> PIX, Cartão ou dinheiro (Real, Guarani, Peso e Dólar).</span>
+                                <span>Aceitamos <strong>PIX, Cartão e dinheiro</strong> (Real, Guarani, Peso e Dólar).</span>
                             </div>
                         </div>
 
                         <p class="text-[11px] text-gray-400 text-center">
-                            Para simular valores e ver todos os detalhes, confira a seção <strong>Preços</strong> no site completo.
+                            Mais detalhes e o simulador de taxa estão na seção <strong>Preços</strong> do site completo.
                         </p>
                     </div>
 
-                    <!-- SLIDE 7: ENDEREÇO, HORÁRIOS E CADASTRO FINAL -->
+                    <!-- SLIDE 6: CUIDADOS, HORÁRIOS E BOTÃO DE CADASTRO -->
                     <div class="tutorial-slide w-full flex-shrink-0 px-6 sm:px-8 pt-2 pb-5 overflow-y-auto flex flex-col justify-center">
-                        <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-azul flex items-center justify-center mb-4">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-azul flex items-center justify-center mb-3.5">
                             <i class="fa-solid fa-clock text-2xl"></i>
                         </div>
-                        <h2 class="font-display font-bold text-xl sm:text-2xl text-azul text-center leading-tight mb-2">
-                            Onde e quando retirar
+                        <h2 class="font-display font-bold text-xl sm:text-2xl text-azul text-center leading-tight mb-3">
+                            Cuidados e Horários
                         </h2>
-                        <p class="text-xs sm:text-sm text-gray-500 text-center mb-4">
-                            Tudo pronto! Confira nossa localização e horários de atendimento:
-                        </p>
 
-                        <!-- Endereço + Horários -->
-                        <div class="bg-cinza border border-gray-200 rounded-2xl p-4 mb-4 space-y-3">
-                            <div class="flex items-start gap-3">
-                                <i class="fa-solid fa-location-dot text-vermelho text-base mt-0.5 flex-shrink-0"></i>
-                                <div class="text-xs sm:text-sm text-gray-700 leading-snug">
-                                    <strong class="text-azul block">Farmácia DrogaFoz (Vila Portes)</strong>
-                                    Rua Santo Rafagnin, 40 · Foz do Iguaçu - PR<br>
-                                    <span class="text-gray-500 text-xs">CEP: 85865-370 · Perto da Ponte da Amizade</span>
-                                </div>
+                        <div class="space-y-2.5 mb-4 text-xs text-gray-700">
+                            <div class="bg-cinza border border-gray-200 rounded-xl p-3 flex items-start gap-2.5">
+                                <i class="fa-regular fa-id-card text-azul mt-0.5 flex-shrink-0"></i>
+                                <span><strong>Documento na retirada:</strong> leve seu documento (físico ou foto). Para outra pessoa buscar, é obrigatório avisar antes no WhatsApp + foto do documento do titular.</span>
                             </div>
-                            <div class="border-t border-gray-200 pt-3 grid grid-cols-3 gap-2 text-center">
-                                <div class="bg-white rounded-lg p-2 border border-gray-100">
-                                    <p class="text-[10px] font-bold text-gray-500 uppercase">Seg a Sex</p>
-                                    <p class="text-xs font-black text-vermelho mt-0.5">8h às 18h</p>
-                                </div>
-                                <div class="bg-white rounded-lg p-2 border border-gray-100">
-                                    <p class="text-[10px] font-bold text-gray-500 uppercase">Sábados</p>
-                                    <p class="text-xs font-black text-vermelho mt-0.5">8h às 12h</p>
-                                </div>
-                                <div class="bg-gray-100 rounded-lg p-2 border border-gray-200">
-                                    <p class="text-[10px] font-bold text-gray-400 uppercase">Domingos</p>
-                                    <p class="text-xs font-bold text-gray-400 mt-0.5">Fechado</p>
-                                </div>
+                            <div class="bg-cinza border border-gray-200 rounded-xl p-3 flex items-start gap-2.5">
+                                <i class="fa-solid fa-ban text-vermelho mt-0.5 flex-shrink-0"></i>
+                                <span><strong>Não aceitamos:</strong> itens perecíveis, que precisem de refrigeração ou produtos ilegais.</span>
                             </div>
                         </div>
 
-                        <p class="text-[11px] text-gray-500 text-center mb-4 leading-snug">
-                            <i class="fa-solid fa-heart-pulse text-vermelho mr-1"></i>
-                            Lembrete: atendimentos de saúde têm prioridade no balcão. Para mais detalhes, leia o site completo e o FAQ.
-                        </p>
+                        <!-- Horários -->
+                        <div class="grid grid-cols-3 gap-2 text-center mb-4">
+                            <div class="bg-cinza rounded-xl p-2.5 border border-gray-200">
+                                <p class="text-[10px] font-bold text-gray-500 uppercase">Seg a Sex</p>
+                                <p class="text-xs font-black text-vermelho mt-0.5">8h às 18h</p>
+                            </div>
+                            <div class="bg-cinza rounded-xl p-2.5 border border-gray-200">
+                                <p class="text-[10px] font-bold text-gray-500 uppercase">Sábados</p>
+                                <p class="text-xs font-black text-vermelho mt-0.5">8h às 12h</p>
+                            </div>
+                            <div class="bg-gray-100 rounded-xl p-2.5 border border-gray-200">
+                                <p class="text-[10px] font-bold text-gray-400 uppercase">Domingos</p>
+                                <p class="text-xs font-bold text-gray-400 mt-0.5">Fechado</p>
+                            </div>
+                        </div>
 
                         <!-- Botão Principal Final -->
                         <button onclick="concluirTutorialECadastrar()" type="button" class="btn-shine btn-pulse-soft w-full bg-vermelho hover:bg-vermelho-hover text-white font-display font-bold py-3.5 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2.5 text-sm sm:text-base">
@@ -1494,7 +1442,6 @@
                 <!-- Bolinhas Indicadoras (Centro) -->
                 <div id="tutorial-dots" class="flex items-center gap-2" aria-label="Progresso do tutorial">
                     <span class="tutorial-dot h-2.5 w-6 rounded-full bg-vermelho transition-all duration-300"></span>
-                    <span class="tutorial-dot h-2.5 w-2.5 rounded-full bg-gray-200 transition-all duration-300"></span>
                     <span class="tutorial-dot h-2.5 w-2.5 rounded-full bg-gray-200 transition-all duration-300"></span>
                     <span class="tutorial-dot h-2.5 w-2.5 rounded-full bg-gray-200 transition-all duration-300"></span>
                     <span class="tutorial-dot h-2.5 w-2.5 rounded-full bg-gray-200 transition-all duration-300"></span>
@@ -1737,7 +1684,7 @@
             });
         });
 
-        // --- SISTEMA DO TUTORIAL NÃO PULÁVEL ("AINDA NÃO SOU CLIENTE") ---
+        // --- SISTEMA DO TUTORIAL GUIADO ("AINDA NÃO SOU CLIENTE") ---
         const modalBoasVindas = document.getElementById('modal-boas-vindas');
         const modalBoasVindasBox = document.getElementById('modal-boas-vindas-box');
         const tutorialTrack = document.getElementById('tutorial-track');
@@ -1751,12 +1698,11 @@
 
         const tutorialTitulosBadge = [
             '<i class="fa-solid fa-hand-sparkles text-vermelho"></i> Boas-vindas',
-            '<i class="fa-solid fa-route text-vermelho"></i> Como Funciona',
-            '<i class="fa-solid fa-hashtag text-vermelho"></i> Código #ID',
-            '<i class="fa-solid fa-magnifying-glass text-vermelho"></i> Consulta Online',
-            '<i class="fa-solid fa-shield-halved text-vermelho"></i> Regras',
-            '<i class="fa-solid fa-tags text-vermelho"></i> Valores',
-            '<i class="fa-solid fa-clock text-vermelho"></i> Retirada e Cadastro'
+            '<i class="fa-solid fa-user-plus text-vermelho"></i> Cadastro',
+            '<i class="fa-solid fa-hashtag text-vermelho"></i> Nome e #ID',
+            '<i class="fa-solid fa-magnifying-glass text-vermelho"></i> Site e Consulta',
+            '<i class="fa-solid fa-tags text-vermelho"></i> Preços e Prazo',
+            '<i class="fa-solid fa-clock text-vermelho"></i> Cuidados e Horários'
         ];
 
         let tutorialPassoAtual = 0;
@@ -1872,6 +1818,29 @@
                     window.scrollTo({ top: y, behavior: 'smooth' });
                 }, 250);
             }
+        }
+
+        // Suporte a deslizar com o dedo no celular
+        if (tutorialTrack) {
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            tutorialTrack.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            tutorialTrack.addEventListener('touchend', function(e) {
+                const diffX = e.changedTouches[0].screenX - touchStartX;
+                const diffY = e.changedTouches[0].screenY - touchStartY;
+                if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY)) {
+                    if (diffX < 0) {
+                        avancarSlideTutorial();
+                    } else {
+                        voltarSlideTutorial();
+                    }
+                }
+            }, { passive: true });
         }
 
         const btnNovoCliente = document.getElementById('btn-novo-cliente');

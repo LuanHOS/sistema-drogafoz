@@ -396,7 +396,7 @@
                                 <div class="bg-blue-50/90 border-l-4 border-azul p-4 sm:p-5 rounded-r-xl text-xs sm:text-sm text-gray-700 space-y-2.5">
                                     <p class="font-display font-bold text-azul text-sm">Atenção máxima a dois campos indispensáveis na etiqueta:</p>
                                     <p><strong>1º — Destinatário (Nome e Sobrenome):</strong> deve conter sempre o <strong class="text-azul">SEU nome completo</strong>. <strong class="text-vermelho">Nunca</strong> escreva "Farmácia DrogaFoz" aqui, pois encomendas sem o nome do cliente cadastrado não são recebidas.</p>
-                                    <p><strong>2º — Complemento:</strong> preencha com o seu <strong class="text-vermelho">#ID</strong> (formado por <strong class="text-vermelho">#ID + os 4 últimos dígitos do documento usado no cadastro</strong>, por exemplo: <strong class="text-vermelho">#ID1234</strong>). Como recebemos dezenas de encomendas todos os dias, esse código funciona como a sua identificação exclusiva na etiqueta e garante que seu pacote seja vinculado à sua conta imediatamente, evitando demoras ou erros.</p>
+                                    <p><strong>2º — Complemento/Referência:</strong> preencha com o seu <strong class="text-vermelho">#ID</strong> (formado por <strong class="text-vermelho">#ID + os 4 últimos dígitos do documento usado no cadastro</strong>, por exemplo: <strong class="text-vermelho">#ID1234</strong>). Como recebemos dezenas de encomendas todos os dias, esse código funciona como a sua identificação exclusiva na etiqueta e garante que seu pacote seja vinculado à sua conta imediatamente, evitando demoras ou erros.</p>
                                 </div>
 
                                 <div class="bg-white border border-gray-200 rounded-xl p-4 text-xs sm:text-sm text-gray-600 space-y-2">
@@ -710,95 +710,118 @@
         </div>
     </section>
 
-    <section id="endereco" class="bg-white py-16 lg:py-24 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="section-header" data-aos="fade-up">
+    <section id="endereco" class="bg-white py-14 lg:py-20 scroll-mt-10 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10" data-aos="fade-up">
                 <span class="mini-title">Onde nos encontrar</span>
                 <h2 class="section-title-text">Endereço e Preenchimento</h2>
             </div>
             
-            <div class="bg-white rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.10)] border border-gray-200 overflow-hidden mb-12 flex flex-col lg:flex-row" data-aos="fade-up" data-aos-delay="100">
-                <div class="p-6 sm:p-10 lg:p-12 lg:w-1/2 flex flex-col justify-center relative">
-                    <div class="absolute top-0 right-0 p-8 opacity-5 hidden sm:block pointer-events-none">
-                        <i class="fa-solid fa-location-dot text-8xl text-vermelho"></i>
-                    </div>
-                    
-                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-azul mb-6 flex items-center gap-3">
-                        <i class="fa-solid fa-location-dot text-vermelho"></i> Farmácia DrogaFoz
-                    </h3>
-                    
-                    <div class="space-y-2 text-gray-600 text-base sm:text-lg mb-8">
-                        <p class="font-medium text-gray-800">Rua Santo Rafagnin, 40</p>
-                        <p>Vila Portes, Foz do Iguaçu - PR</p>
-                        <p class="font-bold text-azul">CEP: 85865-370</p>
-                    </div>
-                    
-                    <div class="bg-blue-50 border-l-4 border-azul p-4 sm:p-5 rounded-r-xl mb-8">
-                        <p class="font-bold text-azul flex items-center gap-2 mb-1"><i class="fa-solid fa-bridge-water"></i> Localização Privilegiada</p>
-                        <p class="text-sm text-gray-600">Ficamos localizados bem próximos à Ponte da Amizade.</p>
-                    </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-                    <a href="https://maps.google.com/?q=Rua+Santo+Rafagnin,+40+-+Vila+Portes,+Foz+do+Iguacu" target="_blank" class="bg-vermelho hover:bg-vermelho-hover text-white font-bold py-3 px-6 rounded-xl shadow-md hover:shadow-lg w-full sm:w-fit text-center transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-map-location-dot"></i> Abrir no Google Maps
-                    </a>
-                </div>
-                
-                <div class="lg:w-1/2 h-64 sm:h-80 lg:h-auto bg-gray-200 relative">
-                    <iframe src="https://maps.google.com/maps?q=Rua+Santo+Rafagnin,+40+-+Vila+Portes,+Foz+do+Iguacu&t=&z=16&ie=UTF8&iwloc=&output=embed" class="absolute inset-0 w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-            </div>
-
-            <div class="bg-azul rounded-3xl p-6 sm:p-10 lg:p-12 shadow-[0_15px_50px_rgba(18,60,101,0.3)] relative overflow-hidden" id="regras-endereco" data-aos="fade-up" data-aos-delay="200">
-                <div class="absolute -right-20 -top-20 w-64 h-64 bg-white/5 rounded-full mix-blend-overlay blur-3xl -z-10 hidden sm:block"></div>
-                
-                <h3 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-white mb-4 flex items-center gap-3">
-                    <i class="fa-solid fa-triangle-exclamation text-vermelho animate-pulse text-2xl lg:text-3xl"></i> 
-                    <span class="leading-tight">Como preencher a ficha de endereço nos sites de compras</span>
-                </h3>
-                
-                <div class="bg-white/10 rounded-2xl p-4 sm:p-6 lg:p-8 border border-white/20 shadow-inner font-mono text-xs sm:text-sm lg:text-base w-full overflow-x-auto text-white">
-                    <ul class="space-y-4 min-w-min">
-                        <li class="flex flex-col sm:flex-row sm:items-center border-b border-white/20 pb-3">
-                            <span class="w-full sm:w-40 text-blue-200 mb-1 sm:mb-0">Destinatário:</span>
-                            <span class="flex-1 flex flex-col sm:flex-row sm:items-center gap-2">
-                                <span class="inline-block text-white font-sans font-bold bg-vermelho px-2 sm:px-3 py-1 rounded shadow-sm text-xs sm:text-sm lg:text-base">O SEU NOME COMPLETO</span> 
-                                <span class="text-[10px] sm:text-xs text-blue-200 font-sans font-medium mt-1 sm:mt-0">(Nunca coloque "Farmácia DrogaFoz")</span>
+                <!-- BLOCO 1: LOCALIZAÇÃO + MAPA (COMPACTO, SEM EXPOR ENDEREÇO POR ESCRITO) -->
+                <div class="lg:col-span-5 bg-cinza rounded-2xl border border-gray-200 shadow-md overflow-hidden flex flex-col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-5 pb-4">
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-azul flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-red-50 text-vermelho flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot text-base"></i>
                             </span>
-                        </li>
-                        <li class="flex flex-col sm:flex-row sm:items-center border-b border-white/20 pb-3">
-                            <span class="w-full sm:w-40 text-blue-200 mb-1 sm:mb-0">CEP:</span>
-                            <span class="flex-1"><strong>85865-370</strong></span>
-                        </li>
-                        <li class="flex flex-col sm:flex-row sm:items-center border-b border-white/20 pb-3">
-                            <span class="w-full sm:w-40 text-blue-200 mb-1 sm:mb-0">Rua:</span>
-                            <span class="flex-1"><strong>Santo Rafagnin</strong></span>
-                        </li>
-                        <li class="flex flex-col sm:flex-row sm:items-center border-b border-white/20 pb-3">
-                            <span class="w-full sm:w-40 text-blue-200 mb-1 sm:mb-0">Número:</span>
-                            <span class="flex-1"><strong>40</strong></span>
-                        </li>
-                        <li class="flex flex-col sm:flex-row sm:items-center border-b border-white/20 pb-3 bg-white/20 -mx-4 px-4 py-3 rounded-lg shadow-sm border border-white/30">
-                            <span class="w-full sm:w-40 font-bold text-white mb-1 sm:mb-0">Complemento:</span>
-                            <span class="flex-1 flex flex-col items-start gap-3">
-                                <span class="inline-block text-white font-sans font-bold bg-vermelho px-2 sm:px-3 py-1 rounded shadow-sm text-xs sm:text-sm lg:text-base">O SEU #ID</span> 
-                                <span class="text-[10px] sm:text-xs text-blue-200 font-sans font-medium mt-1 sm:mt-0">(O seu #ID é: "#ID + os 4 últimos dígitos do seu documento cadastrado")</span>                
-                                <button onclick="abrirModalDescobrirId()" type="button" class="bg-white text-vermelho hover:bg-gray-100 font-bold py-2 px-4 rounded-lg shadow-md transition-all text-sm flex items-center gap-2 transform hover:-translate-y-0.5">
-                                    <i class="fa-solid fa-magnifying-glass"></i> Consultar meu #ID
-                                </button>
-                            </span>
-                        </li>
-                        <li class="flex flex-col sm:flex-row sm:items-center border-b border-white/20 pb-3 pt-3">
-                            <span class="w-full sm:w-40 text-blue-200 mb-1 sm:mb-0">Bairro:</span>
-                            <span class="flex-1"><strong>Vila Portes</strong></span>
-                        </li>
-                        <li class="flex flex-col sm:flex-row sm:items-center">
-                            <span class="w-full sm:w-40 text-blue-200 mb-1 sm:mb-0">Cidade/Estado:</span>
-                            <span class="flex-1"><strong>Foz do Iguaçu - PR</strong></span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+                            Farmácia DrogaFoz
+                        </h3>
+                        <p class="text-sm text-gray-600 mt-2.5 leading-relaxed">
+                            <i class="fa-solid fa-bridge-water text-azul mr-1.5"></i>
+                            Localização privilegiada: ficamos <strong class="text-azul">bem próximos à Ponte da Amizade</strong>.
+                        </p>
+                    </div>
 
+                    <div class="h-52 sm:h-60 lg:h-auto lg:flex-grow min-h-[210px] bg-gray-200 relative border-y border-gray-200">
+                        <iframe src="https://maps.google.com/maps?q=Rua+Santo+Rafagnin,+40+-+Vila+Portes,+Foz+do+Iguacu&t=&z=16&ie=UTF8&iwloc=&output=embed" class="absolute inset-0 w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+
+                    <div class="p-4 bg-white">
+                        <a href="https://maps.google.com/?q=Rua+Santo+Rafagnin,+40+-+Vila+Portes,+Foz+do+Iguacu" target="_blank" class="bg-vermelho hover:bg-vermelho-hover text-white font-display font-bold py-2.5 px-5 rounded-xl shadow-sm hover:shadow-md w-full text-center transition-all duration-300 flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-map-location-dot"></i> Abrir no Google Maps
+                        </a>
+                    </div>
+                </div>
+
+                <!-- BLOCO 2: COMO PREENCHER NOS SITES DE COMPRAS (COMPACTO E ÓBVIO) -->
+                <div class="lg:col-span-7 bg-azul rounded-2xl p-5 sm:p-7 shadow-xl text-white flex flex-col justify-between relative overflow-hidden" id="regras-endereco" data-aos="fade-up" data-aos-delay="150">
+                    <div class="relative z-10">
+                        <div class="flex items-start gap-3 mb-5">
+                            <span class="w-10 h-10 rounded-xl bg-vermelho/20 border border-vermelho/40 text-vermelho flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-white leading-snug">
+                                    Como preencher nos sites de compras
+                                </h3>
+                                <p class="text-xs sm:text-sm text-blue-200 mt-0.5">
+                                    Preencha os campos de entrega exatamente assim:
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+
+                            <!-- DESTINATÁRIO (DESTAQUE 1) -->
+                            <div class="bg-white/10 border border-white/20 rounded-xl p-3 sm:p-3.5">
+                                <span class="block text-[11px] uppercase tracking-wider font-display font-bold text-blue-200 mb-1.5">Destinatário (Nome)</span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-block bg-vermelho text-white font-display font-extrabold px-3 py-1 rounded-lg text-xs sm:text-sm shadow-sm">SEU NOME COMPLETO</span>
+                                    <span class="text-xs text-blue-100">Nunca escreva "Farmácia DrogaFoz"</span>
+                                </div>
+                            </div>
+
+                            <!-- RUA + NÚMERO -->
+                            <div class="grid grid-cols-12 gap-2.5">
+                                <div class="col-span-8 bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
+                                    <span class="block text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Rua / Logradouro</span>
+                                    <strong class="text-sm sm:text-base text-white">Santo Rafagnin</strong>
+                                </div>
+                                <div class="col-span-4 bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
+                                    <span class="block text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Número</span>
+                                    <strong class="text-sm sm:text-base text-white">40</strong>
+                                </div>
+                            </div>
+
+                            <!-- COMPLEMENTO/REFERÊNCIA (DESTAQUE 2) -->
+                            <div class="bg-white/15 border-2 border-vermelho/70 rounded-xl p-3 sm:p-3.5 shadow-sm">
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                                    <div>
+                                        <span class="block text-[11px] uppercase tracking-wider font-display font-bold text-white mb-1">Complemento/Referência</span>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="inline-block bg-vermelho text-white font-mono font-extrabold px-3 py-1 rounded-lg text-xs sm:text-sm shadow-sm">SEU #ID</span>
+                                            <span class="text-xs text-blue-100">#ID + 4 últimos dígitos do doc.</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="abrirModalDescobrirId()" type="button" class="bg-white text-vermelho hover:bg-gray-100 font-display font-bold py-2 px-3.5 rounded-lg shadow-sm transition-all text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 flex-shrink-0 whitespace-nowrap">
+                                        <i class="fa-solid fa-magnifying-glass"></i> Consultar meu #ID
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- CEP + BAIRRO + CIDADE/UF -->
+                            <div class="grid grid-cols-12 gap-2.5">
+                                <div class="col-span-6 sm:col-span-4 bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
+                                    <span class="block text-[10px] uppercase tracking-wider text-blue-200 font-semibold">CEP</span>
+                                    <strong class="text-sm sm:text-base text-white font-mono">85865-370</strong>
+                                </div>
+                                <div class="col-span-6 sm:col-span-4 bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
+                                    <span class="block text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Bairro</span>
+                                    <strong class="text-sm sm:text-base text-white">Vila Portes</strong>
+                                </div>
+                                <div class="col-span-12 sm:col-span-4 bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
+                                    <span class="block text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Cidade / Estado</span>
+                                    <strong class="text-sm sm:text-base text-white">Foz do Iguaçu - PR</strong>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
@@ -934,11 +957,11 @@
                                 <div class="bg-cinza border border-gray-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm mb-4">
                                     <p><strong class="text-azul">Destinatário / Nome:</strong> <strong class="text-vermelho">O SEU NOME COMPLETO</strong> (nunca escreva "Farmácia DrogaFoz" aqui).</p>
                                     <p><strong class="text-azul">Rua / Logradouro:</strong> Santo Rafagnin &nbsp;•&nbsp; <strong class="text-azul">Número:</strong> 40</p>
-                                    <p><strong class="text-azul">Complemento:</strong> <strong class="text-vermelho">O seu #ID</strong> (ex.: #ID1234 — #ID + os 4 últimos dígitos do documento cadastrado).</p>
+                                    <p><strong class="text-azul">Complemento/Referência:</strong> <strong class="text-vermelho">O seu #ID</strong> (ex.: #ID1234 — #ID + os 4 últimos dígitos do documento cadastrado).</p>
                                     <p><strong class="text-azul">Bairro:</strong> Vila Portes &nbsp;•&nbsp; <strong class="text-azul">Cidade/Estado:</strong> Foz do Iguaçu - PR &nbsp;•&nbsp; <strong class="text-azul">CEP:</strong> 85865-370</p>
                                 </div>
                                 <div class="bg-blue-50 border-l-4 border-azul p-3.5 sm:p-4 rounded-r-xl text-xs sm:text-sm text-gray-700">
-                                    <strong class="text-azul block mb-1">Por que o #ID no Complemento é obrigatório?</strong>
+                                    <strong class="text-azul block mb-1">Por que o #ID no Complemento/Referência é obrigatório?</strong>
                                     Recebemos dezenas de encomendas por dia. O <strong>#ID</strong> garante que sua caixa seja vinculada à sua conta na hora, evitando confusões ou devoluções.
                                 </div>
                             </div>
@@ -967,7 +990,7 @@
                             </summary>
                             <div class="p-4 sm:p-6 pt-3 text-gray-600 bg-white border-t border-gray-100 space-y-3 text-sm sm:text-base leading-relaxed">
                                 <p><strong class="text-azul">Sim, com certeza!</strong> Atendemos normalmente moradores do Paraguai, Argentina e de qualquer outro país.</p>
-                                <p>No cadastro você pode usar <strong>CPF ou Documento Estrangeiro</strong> (como Cédula ou DNI). Depois, basta colocar o <strong>#ID</strong> enviado pela nossa equipe no campo Complemento das suas compras — funciona exatamente da mesma forma.</p>
+                                <p>No cadastro você pode usar <strong>CPF ou Documento Estrangeiro</strong> (como Cédula ou DNI). Depois, basta colocar o <strong>#ID</strong> enviado pela nossa equipe no campo Complemento/Referência das suas compras — funciona exatamente da mesma forma.</p>
                             </div>
                         </details>
 
@@ -1444,7 +1467,7 @@
                             <div class="bg-red-50/70 border border-red-200 rounded-xl p-3.5 flex items-start gap-3">
                                 <span class="w-7 h-7 rounded-full bg-vermelho text-white font-display font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
                                 <div class="text-xs sm:text-sm text-gray-700 leading-snug">
-                                    <strong class="text-vermelho block mb-0.5">Seu código #ID no Complemento</strong>
+                                    <strong class="text-vermelho block mb-0.5">Seu código #ID no Complemento/Referência</strong>
                                     Atendemos muitos clientes todos os dias. O <strong class="text-azul">#ID</strong> é o seu código exclusivo de identificação — é ele que diferencia você de outros clientes e evita qualquer erro ou confusão com o seu pacote.
                                 </div>
                             </div>
@@ -1774,7 +1797,7 @@
                     <div class="bg-blue-50 border-l-4 border-azul p-4 rounded-r-xl text-left w-full mb-2">
                         <p class="text-xs text-gray-700 leading-relaxed">
                             <strong class="text-azul block mb-1"><i class="fa-solid fa-lightbulb text-yellow-500 mr-1"></i>Por que isso é importante?</strong>
-                            A farmácia recebe dezenas de encomendas diariamente. O #ID no Complemento garante um controle exato de quem é o titular da encomenda, evitando recusas, devoluções para a loja ou extravios.
+                            A farmácia recebe dezenas de encomendas diariamente. O #ID no Complemento/Referência garante um controle exato de quem é o titular da encomenda, evitando recusas, devoluções para a loja ou extravios.
                         </p>
                     </div>
                 </div>
